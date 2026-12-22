@@ -18,6 +18,7 @@
 
 - Оригинал: 25 755 файлов, 12 158 602 449 байт. Контрольные суммы — [`docs/baseline-1.0006.sha256`](docs/baseline-1.0006.sha256).
 - Происхождение и проверка эталона — [`docs/BASELINE.md`](docs/BASELINE.md).
+- Карта игровых файлов и точек изменения — [`docs/CODEBASE.md`](docs/CODEBASE.md).
 - Принятые решения и правила работы — [`docs/PROJECT.md`](docs/PROJECT.md).
 - История изменений — [`CHANGELOG.md`](CHANGELOG.md).
 
