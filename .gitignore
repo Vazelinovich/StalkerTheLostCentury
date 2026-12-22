@@ -1,0 +1,16 @@
+# Локальные копии игры — не публикуются
+/original/
+/modified/
+
+# Логи, дампы и временные файлы
+*.log
+*.dmp
+*.mdmp
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini
+
+# Служебные файлы Python
+__pycache__/
+*.pyc
