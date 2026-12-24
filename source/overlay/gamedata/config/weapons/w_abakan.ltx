@@ -1,185 +1,185 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;--------------------------------------
+; Автомат Никонова АН-94 "Абакан" (6П33)
+;--------------------------------------
 [wpn_abakan]:identity_immunities
 GroupControlSection		= spawn_group
-discovery_dependency	= 
-$spawn              	= "weapons\abakan"	; name and section in level editor
-$npc					= on				
-$prefetch 				= 8
-scheduled				= off               ;[] option for ALife Simulator
-cform               	= skeleton
-class               	= WP_AK74			; class of the weapon that corresponding to CPP class
-min_radius          	= 30				; [] for AI
-max_radius          	= 100				; [] for AI
-description				= enc_weapons1_wpn-abakan
+discovery_dependency		= 
+$spawn				= "weapons\abakan"				; name and section in level editor
+$npc				= on				
+$prefetch			= 8
+scheduled			= off						;[] option for ALife Simulator
+cform				= skeleton
+class				= WP_AK74					; class of the weapon that corresponding to CPP class
+min_radius			= 15						; [] for AI
+max_radius			= 150						; [] for AI
+description			= enc_weapons1_wpn-abakan
+script_binding 			= bind_anyweapon.init	; скрипт позволяющий стрелять регулируемой скорострельностью
 	
 ef_main_weapon_type		= 2
 ef_weapon_type			= 6
+
 ;-----------------------------------------------------------------------------------
-holder_range_modifier	= 1.0		       ; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 0.7              ; во сколько раз увеличивается eye_fov
+holder_range_modifier		= 1.0		; во сколько раз увеличивается eye_range 
+holder_fov_modifier		= 1.0		; во сколько раз увеличивается eye_fov
 ;-----------------------------------------------------------------------------------
 
-
-cost					= 2500				; the price of the item
-weapon_class			= assault_rifle		; the type of the box that will be used in buy-menu in multiplayer mode	
+cost			= 8000					; the price of the item
+weapon_class		= assault_rifle				; the type of the box that will be used in buy-menu in multiplayer mode	
 	
-ammo_limit				= 210				; obsolete
-ammo_elapsed			= 30				; obsolete
-	
-ammo_mag_size			= 30		; clip (magazine) size
-fire_modes				= 1, 2, -1
-f_mode				= 2
+ammo_elapsed		= 30
+ammo_mag_size		= 30					; clip (magazine) size
+fire_modes		= 1, 2, -1
+highfire_mode		= 2					; режим высокой скорострельности
+preffered_fire_mode	= 2
+ammo_class		= ammo_5.45x39_fmj, ammo_5.45x39_ap	; name of the ltx-section of used ammo 
+grenade_class		= ammo_vog-25, ammo_vog-25p
+launch_speed		= 0
 
-ammo_class				= ammo_5.45x39_ap,ammo_5.45x39_fmj  ; name of the ltx-section of used ammo 
-grenade_class			= ammo_vog-25, ammo_vog-25p			; name of the ltx-section of used grenades 
-launch_speed			= 0
+inv_name	        = wpn-abakan				; name in inventory	
+inv_name_short		= wpn-abakan
+inv_weight		= 3.86					; weight in inventory
 
-hand_dependence			= 1									; how many hands (1 or 2) we used to hold weapon in
-single_handed			= 0
-	
-slot 					= 2									; number of slot in inventory we put weapon in (1 - knife slot, 2 - pistol, 3 - rifle, 4 - grenade, 5 - apparatus)
-animation_slot			= 2									; type of the animation that will be used
+inv_grid_width		= 5					; position and size of the icon that will be used to display weapon in the inventory menu
+inv_grid_height		= 2					; all icons are on the texture ui_icon_equipment.dds,   
+inv_grid_x		= 6					; position and size are in terms of 64x64 squares
+inv_grid_y		= 2
 
-inv_name	        	= wpn-abakan					; name in inventory	
-inv_name_short			= wpn-abakan
-inv_weight			= 3.9								; weight in inventory
-
-inv_grid_width			= 5	 ; position and size of the icon that will be used to display weapon in the inventory menu
-inv_grid_height			= 2	 ; all icons are on the texture ui_icon_equipment.dds,   
-inv_grid_x				= 6  ; position and size are in terms of 64x64 squares
-inv_grid_y				= 2
-
-kill_msg_x			= 119
-kill_msg_y			= 199
+kill_msg_x		= 119
+kill_msg_y		= 199
 kill_msg_width		= 93
 kill_msg_height		= 32
 
-;-----------------------------------------------------------------------------------
-; base dispersion
-;
-; === Setting of the weapon shooting dispersal parameter ===
-;Dispersal consists from to basic constituents – dispersal of the weapon (relatively small). In fact, this is a dispersal of a weapon griped in a vice; - dispersal of the weapon behavior in the hands of the host (if he running, or walking or shoots in single shots or in a burst) is another, more significant factor of dispersal. 
-;Dispersal of the weapon depends only from basic dispersal, basket case factor ant time of the ammo.
-;Dispersal of the way the host shooting (standing, running and etc.)
-;Two types of shooting modes can be defined: - usual mode and zoomed mode.  
-;Usual mode: - depends from the position of the player while shooting (standing, sitting, walking and running)
-;Zoomed mode – depends from the dispersal of the weapon and do NOT depends from the position of the shooter. In that mode, dispersal of the weapon &laquo switches to;&raquo;  sight swinging (created be effector). 
-;Weapon recoil in the game also created by recoil effector. 
-;
+hand_dependence		= 1				; how many hands (1 or 2) we used to hold weapon in
+single_handed		= 0
+	
+slot 			= 2
+animation_slot		= 2
+
 ;-----------------------------------------------------------------------------------
 ;params of weapon recoil
-dispersion_start		= 2
+dispersion_start			= 2
 fire_dispersion_base			= 0.075		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
 control_inertion_factor			= 1.3f
-disp_rate = 1.88
+disp_rate 				= 1.88
 
-;отдача
-cam_relax_speed         		= 6.2		;скорость возврата в исходное положение
-cam_dispersion          	= 0.325		;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc			= 0.072		;увеличениe cam_dispersion с каждым выстрелом
-cam_dispertion_frac			= 0.82		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
-cam_max_angle					= 14.0	;6.5	    ;максимальный угол отдачи
-cam_max_angle_horz				= 15.0	;9.0		;(degree) maximum shot horizontal degree 
-cam_step_angle_horz				= 1.3	;0.18		;(degree) size of step camera moved in horizontal position while shooting
-
-fire_dispersion_condition_factor 	= 1		;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 	= 0.0006	;вероятность осечки при максимальном износе 
-misfire_condition_k	= 0.06 
-condition_shot_dec 		= 0.0005	;увеличение износа при каждом выстреле
+cam_relax_speed				= 5.6		;скорость возврата в исходное положение
+cam_relax_speed_ai			= 120.75
+cam_dispersion          		= 0.081		;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc			= 0.163		;увеличениe cam_dispersion с каждым выстрелом
+cam_dispertion_frac			= 0.9		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
+cam_max_angle				= 8.0	    	;максимальный угол отдачи
+cam_max_angle_horz			= 15.0		;(degree) maximum shot horizontal degree 
+cam_step_angle_horz			= 0.9		;(degree) size of step camera moved in horizontal position while shooting
+fire_dispersion_condition_factor 	= 2.25	    	;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability 			= 0.003		;вероятность осечки при максимальном износе 
+misfire_condition_k			= 0.05
+condition_shot_dec 			= 0.0004	;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
+fire_point             		=  0.000, 0.225, 0.665	; position (3rd person view) for particles of fire 
+fire_point2            		=  0.000, 0.161, 0.465	; position (3rd person view) for particles of fire (when shooting with secondary fire)
 
-fire_point             		=  0,0.225,0.687			; position (3rd person view) for particles of fire 
-fire_point2            		=  0,0.148,0.558			; position (3rd person view) for particles of fire (when shooting with secondary fire)
-
-flame_particles			= weapons\generic_weapon05	; particles for shooting effects
-smoke_particles			= weapons\generic_shoot_00
-grenade_flame_particles		= weapons\generic_weapon01
+flame_particles			= amik\weapons\flame_particles\flame_particles_01	; particles for shooting effects
+smoke_particles			= amik\weapons\smoke_particles\smoke_particles_00
+grenade_flame_particles		= amik\weapons\grenade_flame_particles\grenade_flame_particles_02
 	
-shell_point		 	= 0,0.252,0.196				; position (3rd person view) for shell to throw out
-shell_particles         	= weapons\545x39	; name of the particles for shells
+shell_point		 	= 0.000, 0.237, 0.187				; position (3rd person view) for shell to throw out
+shell_particles	 		= amik\weapons\5_45x39\5_45x39_shells_r_00	; name of the particles for shells
 
-PDM_disp_base 			= 6.5
-PDM_disp_vel_factor 		= 1.45
+PDM_disp_base 			= 1.2
+PDM_disp_vel_factor 		= 1.3
 PDM_disp_accel_factor 		= 1.3
 PDM_crouch	 		= 1.0
 PDM_crouch_no_acc 		= 1.0
 
 ; ttc
-hit_power              		= 0.54, 0.55, 0.56, 0.58		;0.48, 0.50, 0.52, 0.56	; size of damage by bullet
-hit_impulse		 	= 80		; size of physic impulse by bullet	
-hit_type 			= fire_wound 				; [] type of the wound
+hit_power			= 0.74				; size of damage by bullet
+hit_impulse			= 25				; size of physic impulse by bullet	
+hit_type			= fire_wound 			; [] type of the wound
 hit_rate			= 1.85
+fire_distance			= 250				; maximum fire distance that bullet can fly
+bullet_speed			= 700				; starting bullet speed
+rpm				= 700
+rpm_empty_click 	 	= 300
+rpm_high                   	= 1800
+; end ttc
 
-fire_distance            	= 200						; maximum fire distance that bullet can fly
-bullet_speed			= 595						; starting bullet speed
-rpm                      	= 600
-
-use_aim_bullet			= false	;true		;Поддерживается ли первая суппер пуля
+use_aim_bullet			= false				;Поддерживается ли первая суппер пуля
 time_to_aim			= 1.0		
 
+hud				= wpn_abakan_hud		; name of the section of the hud
 
-silencer_hit_power       	= 0.49
-silencer_hit_impulse	 	= 60
-silencer_fire_distance   	= 140
-silencer_bullet_speed	 	= 310
-
-hud                      	= wpn_abakan_hud				; name of the section of the hud
-
-position         	        = -0.026,-0.178,0			; position (offset) and orientation of the weapon in the hands of character
-orientation      	        = 0,0,0						; (3rd person view)
+position			= -0.026, -0.172, 0.000		; position (offset) and orientation of the weapon in the hands of character
+orientation			= 0, 0, 0			; (3rd person view)
 
 ;--STRAP PARAMETERS-----------------------------------------------------------------
-strap_position         		= -0.16,-0.40,0.15			; position (offset) and orientation of the weapon when it is strapped
-strap_orientation      		= -10,-5,10					; (3rd person view in degrees)
-strap_bone0					= bip01_spine2
-strap_bone1					= bip01_spine1
+strap_position			= -0.16, -0.40, 0.15		; position (offset) and orientation of the weapon when it is strapped
+strap_orientation		= -10, -5, 10			; (3rd person view in degrees)
+strap_bone0			= bip01_spine2
+strap_bone1			= bip01_spine1
 
-visual         		        = weapons\abakan\wpn_abakan		; name of the model for 3rd person view
+visual				= weapons\abakan\wpn_abakan	; name of the model for 3rd person view
 
-light_color					= 0.6,0.5,0.3				; params for light during the fire
-light_range					= 5							; radius
-light_var_color				= 0.05						
-light_var_range				= 0.5
-light_time 					= 0.2						
-
-ph_mass						= 5							; physic mass (kg)
+light_color			= 0.6, 0.5, 0.3			; params for light during the fire
+light_range			= 5				; radius
+light_var_color			= 0.05						
+light_var_range			= 0.5
+light_time 			= 0.2						
 
 ;addons
-scope_status				= 2							; 0 - no addon
-silencer_status				= 0							; 1 - permanent
-grenade_launcher_status			= 2							; 2 - attachable
+scope_status			= 2			; 0 - no addon
+silencer_status			= 0			; 1 - permanent
+grenade_launcher_status		= 2			; 2 - attachable
 
-zoom_enabled				= true						; (on,off)zoom mode (right mouse button)
-scope_zoom_factor	    	= 50						; fov for zoom mode
+zoom_enabled			= true			; (on,off)zoom mode (right mouse button)
+scope_zoom_factor	    	= 50.3			; fov for zoom mode
 
-scope_name 			= wpn_addon_scope			; section name for the attachable scope
-scope_x                     = 30		; offset in inventory icon
-scope_y                     = 0
-silencer_name  			= wpn_addon_silencer		; section name for the attachable silencer
-silencer_x                  	= 0		; offset in inventory icon
-silencer_y                  	= 0					
-grenade_launcher_name 		= wpn_addon_grenade_launcher; section name for the attachable grenade launcher
-grenade_launcher_x          	= 121		; offset in inventory icon
-grenade_launcher_y          	= 27
+scope_name 			= wpn_addon_scope	; section name for the attachable scope
+scope_x 			= 54			; offset in inventory icon
+scope_y 			= -6
 
-;sounds (name of the sound, volume (0.0 - 1.0), delay (sec))
-snd_draw			= weapons\generic_draw
-snd_holster			= weapons\generic_holster
-snd_shoot			= weapons\ak74u_shot_0
-snd_shoot1			= weapons\ak74u_shot_1
-snd_shoot2			= weapons\ak74u_shot_2
-snd_shoot3			= weapons\ak74u_shot_3		
-snd_empty			= weapons\gen_empty, 0.5
-snd_reload			= weapons\ak74_reload
-snd_shoot_grenade		= weapons\gen_grenshoot
-snd_reload_grenade		= weapons\gen_grenload, 1.0, 0.8
-snd_switch			= weapons\groza_switch, 1.0, 0.5
+silencer_name  			= wpn_addon_silencer	; section name for the attachable silencer
+silencer_x 			= 207			; offset in inventory icon
+silencer_y 			= 15
 
+grenade_launcher_name 		= wpn_addon_grenade_launcher	; section name for the attachable grenade launcher
+grenade_launcher_x 		= 115				; offset in inventory icon
+grenade_launcher_y 		= 23
 
-;silencer_flame_particles 	= weapons\generic_weapon01
-silencer_smoke_particles 	= weapons\generic_shoot_00
+weapon_min_queue_size_far = 5 
+weapon_max_queue_size_far = 5 
+weapon_min_queue_interval_far = 450
+weapon_max_queue_interval_far = 650
+weapon_min_queue_size_medium = 15 
+weapon_max_queue_size_medium = 15 
+weapon_min_queue_interval_medium = 200
+weapon_max_queue_interval_medium = 600
+weapon_min_queue_size_close = 25 
+weapon_max_queue_size_close = 30
+weapon_min_queue_interval_close = 10
+weapon_max_queue_interval_close = 200
 
-snd_silncer_shot		= weapons\w_ak74_shot1 
+; ----------------------------== Sounds ==---------------------------------
+snd_draw			= weapons\abakan\an94_draw, 0.7
+snd_holster			= weapons\abakan\an94_holster, 0.6
+snd_shoot			= weapons\abakan\an94_shoot_1
+snd_shoot1			= weapons\abakan\an94_shoot_2
+snd_shoot2			= weapons\abakan\an94_shoot_3
+snd_shoot3			= weapons\abakan\an94_shoot_4
+snd_shoot4			= weapons\abakan\an94_shoot_5
+snd_empty			= weapons\abakan\an94_empty, 0.6
+snd_reload			= weapons\abakan\an94_reload
+
+; ----------------------------== Grenade Launcher ==---------------------------------
+snd_shoot_grenade		= weapons\gp25\gp25_grenshoot
+snd_reload_grenade		= weapons\abakan\gp30_grenload, 1.0, 0.8
+snd_switch			= weapons\abakan\switch, 0.6
+
+; ----------------------------== Silencer==---------------------------------
+
+snd_silncer_shot		= weapons\abakan\shot_sil, 0.8
+; ----------------------------== End ==---------------------------------
+
+silencer_smoke_particles 	= amik\weapons\smoke_particles\silencer_smoke_particles_00
 
 silencer_light_color		= 0.6,0.5,0.3
 silencer_light_range		= 0.01
@@ -187,113 +187,220 @@ silencer_light_var_color	= 0.05
 silencer_light_var_range	= 0.5
 silencer_light_time 		= 0.2
 
-
 ;-----------------------------------------------------------------------------
 ;-- HUD DESCRIPTION
 ;-----------------------------------------------------------------------------
- 
 [wpn_abakan_hud]
-allow_inertion 			= false
+shell_point		= 0.005,0.055,0.065
+shell_dir		= 0.0, 1.0, 0.0
 
-shell_point			= 0.0, 0.10, -0.13
-shell_dir			= 0.0, 1.0, 0.0
+fire_point		= 0.003,0.021,0.473
+fire_point2             = 0.003,0.021,0.473
+fire_bone		= wpn_body
+grenade_bone		= grenade
 
-fire_point			= 0.000000,0.065000,0.275000
-fire_point2              	= 0.019,0.07,-0.47
-fire_bone               	= wpn_body
+orientation		= 2.426761,3,0
+position		= -0.133,-0.155,-0.07
 
-position			= 0.095000,-0.117000,-0.005000
-orientation			= 2.228117,2.345518,0.000000
+visual			= weapons\abakan\wpn_abakan_hud.ogf
 
-visual                  	= weapons\abakan\wpn_abakan_hud.ogf
-
-grenade_bone            	= grenade
-
-anim_idle			= idle
-anim_idle_aim			= idle_aim
-anim_reload			= reload
-anim_draw			= draw
-anim_holster			= holster
-anim_shoot			= shoot
-
-; animation names
-; attached grenade launcher [GRENADE fire mode]
-anim_idle_g			= idle_g
-anim_idle_g_aim			= idle_aim_g
-anim_reload_g			= reload_g
-anim_shoot_g			= idle_aim_g
-anim_switch_grenade_on		= g_on
-anim_switch_grenade_off		= g_off
-anim_draw_g			= draw_g
-anim_holster_g			= holster_g
+anim_idle		= lancew_an94_idle
+anim_idle_aim		= lancew_an94_idle_aim
+anim_reload		= lancew_an94_reload
+anim_draw		= lancew_an94_draw
+anim_holster		= lancew_an94_holster
+anim_shoot		= lancew_an94_shoot
+anim_idle_sprint	= lancew_an94_sprint_w_gl
+			
+anim_idle_g		= lancew_an94_idle_w_gl
+anim_idle_g_aim		= lancew_an94_idle_aim_w_gl
+anim_reload_g		= lancew_an94_reload_g
+anim_shoot_g		= lancew_an94_shoot_g
+anim_switch_grenade_on	= lancew_an94_no_reload_w_gl
+anim_switch_grenade_off	= lancew_an94_no_reload_w_gl
+anim_draw_g		= lancew_an94_draw_w_gl
+anim_holster_g		= lancew_an94_holster_w_gl
+anim_idle_sprint_g	= lancew_an94_sprint_w_gl
 
 ; attached grenade launcher [NORMAL fire mode]
-anim_idle_gl			= idle_w_gl
-anim_idle_gl_aim		= idle_aim_w_gl
-anim_reload_gl			= reload_w_gl
-anim_draw_gl			= draw_w_gl
-anim_holster_gl			= holster_w_gl
-anim_shoot_gl			= shoot_w_gl
-anim_idle_sprint		= idle_sprint_alt
+anim_idle_gl		= lancew_an94_idle_w_gl
+anim_idle_gl_aim	= lancew_an94_idle_aim_w_gl
+anim_reload_gl		= lancew_an94_reload_w_gl
+anim_draw_gl		= lancew_an94_draw_w_gl
+anim_holster_gl		= lancew_an94_holster_w_gl
+anim_shoot_gl		= lancew_an94_shoot_w_gl
 
+zoom_hide_crosshair	= true
 
-zoom_offset			= -0.110700,0.068400,0.018000
-zoom_rotate_x			= 0.040200
-zoom_rotate_y			= 0.038750
+zoom_offset		= -0.0826,0.0435,0.0498
+zoom_rotate_x		= 0.0501
+zoom_rotate_y		= 0.043
 
-grenade_normal_zoom_offset	= -0.110700,0.068400,0.018000
-grenade_normal_zoom_rotate_x	= 0.040200
-grenade_normal_zoom_rotate_y	= 0.038750
+grenade_normal_zoom_offset	= -0.0826,0.0435,0.0498
+grenade_normal_zoom_rotate_x	= 0.0501
+grenade_normal_zoom_rotate_y	= 0.043
 
-grenade_zoom_offset		= -0.083000,-0.253500,0.035000
-grenade_zoom_rotate_x		= -0.344500
-grenade_zoom_rotate_y		= 0.036500
+grenade_zoom_offset	= -0.046700,0.017700,0.002000
+grenade_zoom_rotate_x	= -0.053200
+grenade_zoom_rotate_y	= 0.036500
 
+allow_inertion	= true
 
-zoom_hide_crosshair 		= true						
-grenade_zoom_hide_crosshair	= true
 
 ;время поворота HUD (сек)
-zoom_rotate_time		= 0.3
-rotate_time			= 0.3
+zoom_rotate_time	= 0.3
+rotate_time		= 0.3
 
-[wpn_abakan_m1]:wpn_abakan	;АH-94 снайперский (Оптка 6х ПОСП, Текстура - релиз)(Олег "Демон" Гусаров)
-$spawn              			= "weapons\uniq\wpn_abakan_m1"	
-description				= enc_weapons1_wpn-abakan_m1
-inv_name	        		= wpn-abakan_m1
-inv_name_short				= wpn-abakan_m1
-fire_dispersion_base			= 0.06
-scope_status				= 1
-scope_zoom_factor			= 20
-scope_texture				= wpn\wpn_crosshair
-condition_shot_dec 			= 0.0001
-inv_grid_x				= 0
-inv_grid_y				= 20
-grenade_launcher_x          = 121		; offset in inventory icon
-grenade_launcher_y          = 31
-scope_texture				= wpn\wpn_crosshair_zoom_red
+[wpn_abakan_m1]:wpn_abakan	;АH-94 снайперский
+$spawn              		= "weapons\uniq\wpn_abakan_m1"	
+description			= enc_weapons1_wpn-abakan_m1
+inv_name	        	= wpn-abakan_m1
+inv_name_short			= wpn-abakan_m1
+fire_distance            	= 160
+grenade_launcher_status		= 0
+scope_status			= 1 
+condition_shot_dec 		= 0.0001
+
+inv_grid_x			= 0
+inv_grid_y			= 20
+
+cost				= 8500		
 hud                      	= wpn_abakan_m1_hud
-visual         		        = weapons\abakan\wpn_abakan_m1
+
+fire_modes			= 1, 2
+rpm                      	= 1800
+
+fire_dispersion_base		= 0.005
+
+visual         		        = weapons\abakan\wpn_abakan_m1.ogf
+
+zoom_enabled			= true
+scope_zoom_factor		= 14.3
+scope_texture			= wpn\scopes\PSO3
+
+
 [wpn_abakan_m1_hud]:wpn_abakan_hud
-visual                  	= weapons\abakan\wpn_abakan_m1_hud.ogf
 
-[wpn_abakan_m2]:wpn_abakan	;АH-94 штурмовой (Чорный ГП воткнем, Магаз на 45)(Бухарик в Баре)
-$spawn              			= "weapons\uniq\wpn_abakan_m2"	
-description				= enc_weapons1_wpn-abakan_m2
-inv_name	        		= wpn-abakan_m2
-inv_name_short				= wpn-abakan_m2
-grenade_launcher_status			= 1
-grenade_vel				= 76
+fire_point		= 0.003000,0.051000,-0.007000
+fire_point2             = 0.260000,-0.240000,0.580000
 
-ammo_mag_size				= 45		; clip (magazine) size
+orientation             = 3,3,-2.55
+position                = -0.103,-0.185, -0.005
+visual                  = weapons\abakan\wpn_abakan_m1_hud.ogf
 
-condition_shot_dec 			= 0.00003
-inv_grid_x				= 0
-inv_grid_y				= 28
-scope_x                     		= 27		; offset in inventory icon
-scope_y                     		= -4
+anim_idle		= an94_idle
+anim_idle_aim		= an94_idle_aim
+anim_reload		= an94_reload
+anim_draw		= an94_draw
+anim_holster		= an94_holster
+anim_shoot		= an94_shoot
+			
+anim_idle_g		= an94_idle_w_gl
+anim_idle_g_aim		= an94_idle_aim_w_gl
+anim_reload_g		= an94_reload_g
+anim_shoot_g		= an94_shoot_g
+anim_switch_grenade_on	= an94_idle_aim_w_gl
+anim_switch_grenade_off	= an94_idle_aim_w_gl
+anim_draw_g		= an94_draw_w_gl
+anim_holster_g		= an94_holster_w_gl
 
-hud                      	= wpn_abakan_m2_hud
-visual         		        = weapons\abakan\wpn_abakan_m2
+; attached grenade launcher [NORMAL fire mode]
+anim_idle_gl		= an94_idle_w_gl
+anim_idle_gl_aim	= an94_idle_aim_w_gl
+anim_reload_gl		= an94_reload_w_gl
+anim_draw_gl		= an94_draw_w_gl
+anim_holster_gl		= an94_holster_w_gl
+anim_shoot_gl		= an94_shoot_w_gl
+anim_idle_sprint	= an94_sprint
+
+zoom_offset		= -0.07459,-0.01779,0.3
+zoom_rotate_x		= 0.000000
+zoom_rotate_y		= 0.000000
+
+
+[wpn_abakan_m2]:wpn_abakan	;АH-94 штурмовой
+$spawn              	= "weapons\uniq\wpn_abakan_m2"	
+class			= WP_GROZA
+cost			= 9000		
+description		= enc_weapons1_wpn-abakan_m2
+inv_name	        = wpn-abakan_m2
+inv_name_short		= wpn-abakan_m2
+
+ammo_elapsed		= 45
+ammo_mag_size		= 45					; clip (magazine) size
+
+grenade_launcher_status		= 1
+grenade_vel			= 76
+
+condition_shot_dec 		= 0.00003
+inv_grid_x			= 0
+inv_grid_y			= 28
+
+visual				= weapons\abakan\wpn_abakan_m2.ogf
+
+hud				= wpn_abakan_m2_hud
+
+flame_particles			= amik\weapons\flame_particles\flame_particles_02		; particles for shooting effects
+smoke_particles			= amik\weapons\smoke_particles\smoke_particles_01
+grenade_flame_particles		= amik\weapons\grenade_flame_particles\grenade_flame_particles_00
+
+; ----------------------------== Sounds ==---------------------------------
+snd_shoot			= weapons\abakan\m2\abakan_shoot
+snd_shoot1			= weapons\abakan\m2\abakan_shoot1
+snd_shoot2			= weapons\abakan\m2\abakan_shoot2
+snd_shoot3			= weapons\abakan\m2\abakan_shoot3
+snd_shoot4			= weapons\abakan\m2\abakan_shoot4
+snd_reload			= weapons\abakan\m2\abakan_reload
+
+; ----------------------------== Grenade Launcher ==---------------------------------
+snd_reload_grenade		= weapons\abakan\gp25_grenload
+
+
 [wpn_abakan_m2_hud]:wpn_abakan_hud
-visual                  	= weapons\abakan\wpn_abakan_m2_hud.ogf
+
+visual			= weapons\abakan\wpn_abakan_m2_hud.ogf
+
+anim_idle		= abakan_idle_w_gl
+anim_idle_aim		= abakan_idle_aim_w_gl
+anim_reload		= abakan_reload_empty_w_gl
+anim_draw		= abakan_draw_w_gl
+anim_holster		= abakan_holster_w_gl
+anim_shoot		= abakan_shoot_w_gl
+			
+anim_idle_g			= abakan_idle_w_gl
+anim_idle_g_aim			= abakan_idle_aim_w_gl
+anim_reload_g			= abakan_reload_grenade
+anim_shoot_g			= abakan_shoot_grenade
+anim_switch_grenade_on		= abakan_idle_aim_w_gl
+anim_switch_grenade_off		= abakan_idle_aim_w_gl
+anim_draw_g			= abakan_draw_w_gl
+anim_holster_g			= abakan_holster_w_gl
+
+; attached grenade launcher [NORMAL fire mode]
+anim_idle_gl			= abakan_idle_w_gl
+anim_idle_gl_aim		= abakan_idle_aim_w_gl
+anim_reload_gl			= abakan_reload_empty_w_gl
+anim_draw_gl			= abakan_draw_w_gl
+anim_holster_gl			= abakan_holster_w_gl
+anim_shoot_gl			= abakan_shoot_w_gl
+anim_idle_sprint		= abakan_idle_sprint_w_gl
+
+zoom_hide_crosshair				= true
+
+zoom_offset		= -0.080600,0.008200,0.018800
+zoom_rotate_x		= 0.060200
+zoom_rotate_y		= 0.044900
+
+grenade_normal_zoom_offset	= -0.080600,0.008200,0.018800
+grenade_normal_zoom_rotate_x	= 0.060200
+grenade_normal_zoom_rotate_y	= 0.044900
+
+grenade_zoom_offset			= -0.043900,0.023300,-0.013000
+grenade_zoom_rotate_x		= -0.052500
+grenade_zoom_rotate_y		= 0.038600
+
+allow_inertion	= true
+
+;время поворота HUD (сек)
+zoom_rotate_time		= 0.23
+rotate_time			= 0.23

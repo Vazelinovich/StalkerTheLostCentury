@@ -1,126 +1,129 @@
+; Армейский пистолет Beretta 92FS
+;-(правлено SR)-------------------------------------
+; калибр 				9х19 мм
+; длина ствола 				125 мм
+; магазин				15
+; вес без магазина			0.970
+; эффективная дальность стрельбы	50 м
+; прицельная дальность			---
+; дульная скорость пули			375 м/с
+; темп стрельбы				30 в/с
+;---------------------------------------------------
 [wpn_beretta]:identity_immunities
 GroupControlSection		= spawn_group
 discovery_dependency 		= 
-$spawn                   	= "weapons\beretta"					; option for Level Editor
-$npc			 	= on		; option for Level Editor
+$spawn 				= "weapons\beretta"	; option for Level Editor
+$npc				= on			; option for Level Editor
 $prefetch 			= 8
-scheduled			= off              ; option for ALife Simulator
-cform 				= skeleton
-class                    	= WP_PM
-min_radius               	= 0
-max_radius               	= 50
+scheduled 			= off 			; option for ALife Simulator
+cform				= skeleton
+class 				= WP_PM
+min_radius 			= 1
+max_radius 			= 10
 description			= enc_weapons1_wpn-beretta
 
-ef_weapon_type				= 5
+ef_main_weapon_type		= 0
+ef_weapon_type			= 5
+
 ;--- scope weapons -----------------------------------------------------------------
-holder_range_modifier		= 1.0               ; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 1.0              ; во сколько раз увеличивается eye_fov
+holder_range_modifier		= 1.0			; во сколько раз увеличивается eye_range 
+holder_fov_modifier		= 1.5			; во сколько раз увеличивается eye_fov
 ;-----------------------------------------------------------------------------------
 
-cost				= 900	;600
+cost				= 1500
+                       	
+ammo_limit			= 120
+ammo_current			= 120
+ammo_elapsed			= 15
+ammo_mag_size			= 15
 
-ammo_limit		 	= 120
-ammo_current		 	= 96
-ammo_elapsed		 	= 16
+ammo_class			= ammo_9x19_pbp, ammo_9x19_fmj
+tracers				= on
 
-f_mode				= 1
-
-ammo_mag_size		 	= 15
-ammo_class		 	= ammo_9x19_pbp,ammo_9x19_fmj
-
-hand_dependence		 	= 1
+hand_dependence			= 1
 single_handed			= 1							
 
-slot 			 	= 1
+slot 				= 1
 animation_slot			= 1									; type of the animation that will be used
-
 
 inv_name			= wpn-beretta
 inv_name_short			= wpn-beretta
-inv_weight			= 1.0	
+inv_weight			= 0.970
 
 inv_grid_width			= 2
 inv_grid_height			= 1
 inv_grid_x			= 12
 inv_grid_y			= 8
 
-kill_msg_x			= 200
-kill_msg_y			= 153
-kill_msg_width			= 37
-kill_msg_height			= 24
+;спавнить автоматически боеприпасы при подъеме оружия
+;auto_spawn_ammo		= false
 
 ;-----------------------------------------------------------------------------------
 ;базовая дисперсия
+dispersion_start		= 0
 fire_dispersion_base		= 0.13 		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-disp_rate 			= 1.85
+control_inertion_factor		= 1.19f
 
 ;отдача
-cam_relax_speed         	= 8;1.3		;скорость возврата в исходное положение
-cam_dispersion          	= 0.423		;увеличения угла (в градусах) с каждым выстрелом
+cam_relax_speed 		= 8.65		;скорость возврата в исходное положение
+cam_dispersion 			= 0.423		;увеличения угла (в градусах) с каждым выстрелом
 cam_dispersion_inc		= 0		;увеличениe cam_dispersion с каждым выстрелом
 cam_dispertion_frac		= 1.0		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
 cam_max_angle			= 20.0		;максимальный угол отдачи
 cam_max_angle_horz		= 10.0		;(degree) maximum shot horizontal degree 
 cam_step_angle_horz		= 0.9		;(degree) size of step camera moved in horizontal position while shooting
 
-fire_dispersion_condition_factor = 2.5		;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 		= 0.005	    	;вероятность осечки при максимальном износе 
+fire_dispersion_condition_factor= 2.5		;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability 		= 0.005	 	;вероятность осечки при максимальном износе 
 misfire_condition_k		= 0.05
-condition_shot_dec 		= 0.0003	;увеличение износа при каждом выстреле
-
+condition_shot_dec 		= 0.00125	;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
 ; ttc
-hit_power                	= 0.48
-hit_impulse		 	= 75
+hit_power 			= 0.79
+hit_impulse		 	= 64
 hit_type 			= fire_wound	
-hit_rate			= 1.85
 
 PDM_disp_base 			= 1.0
-PDM_disp_vel_factor 		= 0.8
-PDM_disp_accel_factor 		= 0.8
-PDM_crouch	 		= 1.0
-PDM_crouch_no_acc 		= 1.0
+PDM_disp_vel_factor 		= 1.4
+PDM_disp_accel_factor 		= 1.6
+PDM_crouch	 		= 0.8
+PDM_crouch_no_acc 		= 0.6
+
+fire_distance 			= 50
+bullet_speed		 	= 375		
+rpm 				= 250
+rpm_empty_click 	 	= 125
+; end ttc
 
 use_aim_bullet			= true		;Поддерживается ли первая суппер пуля
 time_to_aim			= 1.0	
 
-fire_distance            	= 60
-bullet_speed		 	= 370		
-rpm                      	= 250
-rpm_empty_click 	 	= 250
-; end ttc
-
-silencer_hit_power       	= 0.52
-silencer_hit_impulse	 	= 105
-silencer_fire_distance   	= 100
-silencer_bullet_speed	 	= 240
-
-;-----------------------------------------------------------------------------------
-hud                      	= wpn_beretta_hud
-visual                   	= weapons\beretta92fs\wpn_beretta92fs.ogf
+hud 				= wpn_beretta_hud
+visual 				= weapons\beretta92fs\wpn_beretta92fs.ogf
 
 normal                   	= 0, 1, 0
 position                 	= -0.021, -0.085, 0.0
 orientation              	= 0, 0, 0
 
-direction           	    	= 0, 0, 1
-fire_point               	= 0.0, 0.133, 0.161
+;--STRAP PARAMETERS-----------------------------------------------------------------
 
-flame_particles		   	= weapons\generic_weapon03
-smoke_particles		   	= weapons\generic_shoot_00
+direction 	 		= 0, 0, 1
+fire_point               	= 0.0, 0.219, 0.161
 
-shell_point		 	= 0.0, 0.133, 0.047
+flame_particles		 	= amik\weapons\flame_particles\pistol\p_flame_particles_0
+smoke_particles		 	= amik\weapons\smoke_particles\p_smoke_particles_00
+
+shell_point		 	= 0.0, 0.221, 0.029
 shell_dir		 	= 0.0, 0.0, 0.4
 shell_particles	 		= weapons\9x19
 
-;-----------------------------------------------------------------------------------
-light_color		 		= 0.6,0.5,0.3
-light_range		 		= 3.0
-light_var_color		 		= 0.05
-light_var_range		 		= 0.5
-light_time 		 		= 0.2
+light_color		 	= 0.6,0.5,0.3
+light_range		 	= 3.0
+light_var_color		 	= 0.05
+light_var_range		 	= 0.5
+light_time 		 	= 0.2
 
-ph_mass			 		= 1
+ph_mass			 	= 1
 
 ;addons
 scope_status			= 0
@@ -128,59 +131,78 @@ silencer_status			= 2
 grenade_launcher_status		= 0
 
 zoom_enabled			= true
-scope_zoom_factor	    	= 55
+scope_zoom_factor	 	= 63.3
 
-;звуки
-snd_draw			= weapons\walther_draw
-snd_holster			= weapons\generic_holster
-snd_shoot			= weapons\t_beretta_shot   ;walther_p99_shoot
-snd_empty			= weapons\pistol_empty
-snd_reload			= weapons\beretta_reload_empty
-snd_close			= weapons\generic_close
+;глушитель
+silencer_name 			= wpn_addon_silencer		; section name for the attachable silencer
+silencer_x 			= 65				; offset in inventory icon
+silencer_y 			= -18				
 
+;sounds (name of the sound, volume (0.0 - 1.0), delay (sec))
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; silencer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+snd_draw			= weapons\beretta\beretta_draw
+snd_holster			= weapons\pistol_holster
 
-silencer_name			= wpn_addon_silencer		; section name for the attachable silencer
-silencer_x                  	= 81		; offset in inventory icon
-silencer_y                  	= -18				
+snd_shoot			= weapons\beretta\beretta_shoot
+snd_shoot1			= weapons\beretta\beretta_shoot1   
+snd_shoot2			= weapons\beretta\beretta_shoot2   
+snd_shoot3			= weapons\beretta\beretta_shoot3 
+     
+snd_empty			= weapons\beretta\beretta_empty
+snd_reload			= weapons\beretta\beretta_reload
+snd_close			= weapons\beretta\beretta_close
+snd_silncer_shot		= weapons\beretta\beretta_shot_sil
+
 
 silencer_smoke_particles 	= weapons\generic_shoot_00
-snd_silncer_shot		= weapons\w_ak74_shot1 
-silencer_light_color		= 0.6,0.5,0.3
+
+silencer_hit_power 		= 0.690, 0.690, 0.690, 0.690
+silencer_hit_impulse	 	= 64
+silencer_fire_distance 		= 39
+silencer_bullet_speed	 	= 290
+
+silencer_light_color		= 0.6, 0.5, 0.3
 silencer_light_range		= 0.01
 silencer_light_var_color	= 0.05
 silencer_light_var_range	= 0.5
 silencer_light_time 		= 0.2
 
-
- 
+;-----------------------------------------------------------------------------
+;-- HUD DESCRIPTION
+;-----------------------------------------------------------------------------
 [wpn_beretta_hud]
-allow_inertion 			= true
+allow_inertion		= true
 
-shell_point			= 0.005000,0.055000,-0.280000
-fire_point			= 0.003000,0.066000,-0.185999
-fire_bone                	= wpn_body
-position			= 0.215000,-0.115000,0.285000
-orientation			= 6.739999,6.850000,0.000000
-visual                   	= weapons\beretta92FS\wpn_beretta92fs_hud.ogf 
+shell_point		= -0.000000,0.030000,-0.190000
+shell_dir		= 0.0, 1.0, 0.0
 
-anim_holster			= holster
-anim_idle			= idle
-anim_empty			= idle_empty
-anim_reload			= reload
-anim_reload_empty		= reload_empty
-anim_draw			= draw
-anim_draw_empty			= draw_empty
-anim_shoot			= shoot
-anim_shot_last			= shoot_empty
-anim_close			= holster_empty
-anim_idle_aim			= idle_aim
-anim_idle_sprint		= idle_sprint
+fire_point		= -0.000000,0.040000,-0.100000
+fire_bone               = wpn_body
+position		= 0.140000,-0.230000,0.020000
+orientation		= 11.499995,8.499996,0.000000
+visual                  = weapons\beretta92fs\wpn_beretta92fs_hud.ogf
+
+anim_holster		= beretta_holster
+anim_close		= beretta_aim_empty
+anim_idle		= beretta_idle
+anim_empty		= beretta_idle_empty
+anim_reload		= beretta_reload
+anim_reload_empty	= beretta_reload_empty
+anim_draw		= beretta_draw
+anim_draw_empty		= beretta_draw_empty
+anim_shoot		= beretta_shoot
+anim_shot_last		= beretta_shoot_last
+anim_idle_aim		= beretta_aim
+anim_idle_sprint	= beretta_sprint
 
 ;смещения HUD для режима приближения
-zoom_offset			= -0.265999,0.139400,-0.156500
-zoom_rotate_x		= 0.118100
-zoom_rotate_y		= 0.116800
+zoom_offset		= -0.241600,0.126200,0.016700
+zoom_rotate_x		= 0.147000
+zoom_rotate_y		= 0.198600
+;-----------------------------------------------------------------------------
+;прячем перекрестие прицела в зуме
+zoom_hide_crosshair		= true
+
+;время поворота HUD (сек)
+zoom_rotate_time			= 0.2
+rotate_time				= 0.2

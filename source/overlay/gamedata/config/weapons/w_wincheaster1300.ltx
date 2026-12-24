@@ -1,198 +1,285 @@
+;--------------------------------------
+; гладкоствольное ружье Mossberg Maverick 88 Cruiser
+;--------------------------------------
 [wpn_wincheaster1300]:identity_immunities
-GroupControlSection			= spawn_group
-discovery_dependency 		= 
-$spawn                   	= "weapons\winchester1300"					; option for Level Editor
-$npc			 			= on				; option for Level Editor
-$prefetch 		 			= 8
-scheduled                	= off              ; option for ALife Simulator
-cform                    	= skeleton
-class                    	= WP_SHOTG
-min_radius               	= 0
-max_radius               	= 50
-description					= enc_weapons1_wpn-wincheaster1300
+GroupControlSection		= spawn_group
+discovery_dependency		= 
+$spawn				= "weapons\winchester1300"			; option for Level Editor
+$npc				= on						; option for Level Editor
+$prefetch			= 8
+scheduled			= off						; option for ALife Simulator
+cform				= skeleton
+class				= WP_SHOTG
+min_radius			= 0
+max_radius			= 60
+description			= enc_weapons1_wpn-wincheaster1300
 
-ef_main_weapon_type			= 1
-ef_weapon_type				= 7
-
-;-----------------------------------------------------------------------------------
-holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 0.7              ; во сколько раз увеличивается eye_fov
-;-----------------------------------------------------------------------------------
-
-tri_state_reload			= on
-
-cost					 	= 2150	;1000
-weapon_class			 	= shotgun
-
-
-ammo_limit		 			= 60
-ammo_current		 		= 10
-ammo_elapsed		 		= 0
-
-f_mode				= 1
-
-ammo_mag_size		 		= 6
-ammo_class		 			= ammo_12x76_dart,ammo_12x76_zhekan,ammo_12x70_buck
+ef_main_weapon_type		= 1
+ef_weapon_type			= 7
 
 ;-----------------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base		= 0.3  ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor		= 1.3f
-disp_rate = 1.8
-
-;отдача
-cam_relax_speed         	= 7.0	;скорость возврата в исходное положение
-cam_dispersion          	= 1.95	;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc			= 0	;увеличениe cam_dispersion с каждым выстрелом
-cam_dispertion_frac			= 1.0   
-cam_max_angle				= 12	;максимальный угол отдачи
-cam_max_angle_horz	= 9.0	;(degree) maximum shot horizontal degree 
-cam_step_angle_horz	= 1.5	;(degree) size of step camera moved in horizontal position while shooting
-
-fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 		= 0.005	    ;вероятность осечки при максимальном износе 
-misfire_condition_k			= 0.05
-condition_shot_dec 			= 0.0005	;увеличение износа при каждом выстреле
+holder_range_modifier		= 0.9
+holder_fov_modifier		= 1.3
 ;-----------------------------------------------------------------------------------
 
-hand_dependence 	 		= 1
-single_handed				= 0
+tri_state_reload	= on
 
-slot 				 		= 2		; // secondary
-animation_slot		 		= 9		; type of the animation that will be used
+cost			= 7000
+weapon_class		= shotgun
 
-inv_name					= wpn-wincheaster1300
-inv_name_short				= wpn-wincheaster1300
-inv_weight				= 3.0
+ammo_elapsed		= 7
+ammo_mag_size		= 7
+ammo_class		= ammo_12x70_buck, ammo_12x76_zhekan, ammo_12x76_dart
 
-inv_grid_width				= 5
-inv_grid_height				= 1
-inv_grid_x					= 10
-inv_grid_y					= 5
+inv_name		= wpn-wincheaster1300
+inv_name_short		= wpn-wincheaster1300
+inv_weight		= 3.06
 
-kill_msg_x			= 171
-kill_msg_y			= 104
+inv_grid_width     = 5
+inv_grid_height    = 1
+inv_grid_x         = 10
+inv_grid_y         = 5
+
+kill_msg_x		= 171
+kill_msg_y		= 104
 kill_msg_width		= 75
 kill_msg_height		= 20
 
-direction                	= 0, 0, 1
-shell_point				 	= 0.0, 0.180, 0.647
-fire_point               	= 0.0, 0.158, 0.647
-fire_point2              	= 0.0, 0.158, 0.647
+hand_dependence		= 1
+single_handed		= 0
 
-flame_particles		   		= weapons\generic_weapon05
-smoke_particles		   		= weapons\generic_shoot_00
-rpm_empty_click 	   		= 200
+slot			= 2						; // secondary
+animation_slot	 	= 9						; type of the animation that will be used
 
-PDM_disp_base 			= 1.0
+;-----------------------------------------------------------------------------------
+;базовая дисперсия
+fire_dispersion_base		= 0.15		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+disp_rate			= 1.8
+
+cam_relax_speed			= 7.0		;скорость возврата в исходное положение
+cam_relax_speed_ai		= 120.75
+cam_dispersion			= 1.95		;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc		= 0		;увеличениe cam_dispersion с каждым выстрелом
+cam_dispertion_frac		= 1.0   
+cam_max_angle			= 12		;максимальный угол отдачи
+cam_max_angle_horz		= 9.0		;(degree) maximum shot horizontal degree 
+cam_step_angle_horz		= 1.5		;(degree) size of step camera moved in horizontal position while shooting
+fire_dispersion_condition_factor	= 3.5		;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability		= 0.0		;вероятность осечки при максимальном износе 
+misfire_condition_k		= 0.05
+condition_shot_dec		= 0.0001	;увеличение износа при каждом выстреле
+;-----------------------------------------------------------------------------------
+
+direction			= 0, 0, 1
+
+fire_point			= 0.000, 0.158, 0.671
+fire_point2			= 0.000, 0.158, 0.671
+
+flame_particles			= weapons\generic_weapon05
+smoke_particles			= _ecp\weapon_shotgun
+
+shell_point			= 0.000, 0.180, 0.647
+
+rpm_empty_click			= 200
+
+PDM_disp_base 			= 2.2
 PDM_disp_vel_factor 		= 1.7
 PDM_disp_accel_factor 		= 1.7
 PDM_crouch	 		= 1.0
 PDM_crouch_no_acc 		= 1.0
 
 ; ttc
-
-hit_power        			= 0.73, 0.87, 0.90, 0.93
-hit_impulse      			= 140
-hit_type 					= fire_wound
-hit_rate	= 2.0
-
-fire_distance            	= 50
-bullet_speed			 	= 400			;начальная скорость пули
-rpm                      	= 70            ;60 = 1 секунда
+hit_power			= 1.0
+hit_impulse			= 30
+hit_type			= fire_wound
+hit_rate			= 2.0
+fire_distance            	= 100
+bullet_speed		 	= 340						;начальная скорость пули
+rpm				= 70						;60 = 1 секунда
 ; end ttc
 
-hud                      	= wpn_winchester1300_hud
-normal                   	= 0, 1, 0
-position                 	= -0.024, -0.097, 0.
-orientation              	= 0, 0, 0      ;значение устанавливается в градусах
+hud				= wpn_winchester1300_hud
+normal				= 0, 1, 0
+position			= -0.024, -0.097, 0.000
+orientation			= 0, 0, 0					;значение устанавливается в градусах
+
+weapon_min_queue_size_far = 1 
+weapon_max_queue_size_far = 2 
+weapon_min_queue_interval_far = 450
+weapon_max_queue_interval_far = 650
+weapon_min_queue_size_medium = 2 
+weapon_max_queue_size_medium = 5 
+weapon_min_queue_interval_medium = 200
+weapon_max_queue_interval_medium = 600
+weapon_min_queue_size_close = 5 
+weapon_max_queue_size_close = 7
+weapon_min_queue_interval_close = 10
+weapon_max_queue_interval_close = 200
 
 ;--STRAP PARAMETERS-----------------------------------------------------------------
-;под мишкой
-strap_position         		= -0.26,-0.10,0.05			; position (offset) and orientation of the weapon when it is strapped
-strap_orientation      		= -15,-9,110				; (3rd person view in degrees)
-strap_bone0					= bip01_spine2
-strap_bone1					= bip01_spine1
+strap_position			= -0.26, -0.10, 0.05				; position (offset) and orientation of the weapon when it is strapped
+strap_orientation		= -15, -9, 110					; (3rd person view in degrees)
+strap_bone0			= bip01_spine2
+strap_bone1			= bip01_spine1
 
-startup_ammo             	= 10
-visual                   	= weapons\winchester1300\wpn_winchester1300.ogf
+visual				= weapons\winchester1300\wpn_winchester1300.ogf
 
-light_color		 			= 0.6,0.5,0.3
-light_range		 			= 6.0
-light_var_color		 		= 0.05
-light_var_range		 		= 0.5
-light_time 		 			= 0.2
+startup_ammo			= 7
 
-ph_mass			 			= 3
-;cost			 			= 900
+light_color			= 0.6, 0.5, 0.3
+light_range			= 6.0
+light_var_color			= 0.05
+light_var_range			= 0.5
+light_time			= 0.2
 
 ;addons
-scope_status				= 0
-silencer_status				= 0
+scope_status			= 0
+silencer_status			= 0
 grenade_launcher_status		= 0
 
-zoom_enabled				= true
-scope_zoom_factor	    	= 55
+zoom_enabled			= true
+scope_zoom_factor		= 63.3
 
-;звуки
-snd_draw			= weapons\generic_draw
-snd_holster			= weapons\generic_holster
-snd_shoot			= weapons\w1300_shot 
-snd_empty			= weapons\generic_empty
-snd_reload			= weapons\toz34_reload
-snd_shoot_duplet		= weapons\toz34_shoot_both
+;------------------------------ O.G.S.E. sound remake ------------------------
+snd_draw					= weapons\m88\m88_draw
+snd_holster					= weapons\m88\m88_holster
+snd_shoot					= weapons\m88\m88_shoot  
+snd_empty					= weapons\m88\m88_empty
+snd_reload					= weapons\m88\m88_reload
+snd_shoot_duplet				= weapons\m88\m88_shoot 
+snd_open_weapon					= weapons\m88\m88_reload_start	
+snd_add_cartridge				= weapons\m88\m88_reload
+snd_close_weapon				= weapons\m88\m88_reload_end
+;-----------------------------------------------------------------------------
 
-snd_open_weapon			= weapons\w1300_open		
-snd_add_cartridge		= weapons\w1300_cartrige_load		
-snd_close_weapon		= weapons\w1300_close		
- 
+;-----------------------------------------------------------------------------
+;-- HUD DESCRIPTION
+;-----------------------------------------------------------------------------
 [wpn_winchester1300_hud]
 shell_point		 	= 0.0, 0.0, 0.0
-fire_point 			= 0.00, 0.10, 0.31
-fire_bone 			= wpn_body
 
-position			= 0.120100,-0.142000,-0.080000
-orientation			= 3.370636,4.030244,0.000000
+fire_point			= 0.000000,0.000000,-0.340000
+fire_point2			= 0.000000,0.000000,-0.340000
 
+fire_bone                	= muzzle
+orientation              	= 4,3,0
+position			= -0.01,-0.14,0.05
 visual                   	= weapons\winchester1300\wpn_winchester1300_hud.ogf
 
-anim_idle			= idle
-anim_reload			= draw
-anim_draw			= draw
-anim_holster			= holster
-anim_shoot			= shoot
-anim_shoot_both 		= shoot
-anim_idle_aim			= idle_aim
-anim_idle_sprint		= idle_sprint
+anim_idle			= mossberg_idle
+anim_reload			= mossberg_draw
+anim_draw			= mossberg_draw
+anim_holster			= mossberg_holster
+anim_shoot			= mossberg_shoot
+anim_shoot_both 		= mossberg_shoot
+anim_idle_aim			= mossberg_idle_aim
+anim_idle_sprint		= mossberg_idle_sprint
 
-anim_open_weapon		= reload_1
-anim_add_cartridge		= reload_2
-anim_close_weapon		= reload_3
+
+anim_open_weapon		= mossberg_reload_start
+anim_add_cartridge		= mossberg_reload
+anim_close_weapon		= mossberg_reload_end
+
+;-----------------------------------------------------------------------------
+;смещения HUD для режима приближения
+zoom_offset		= -0.1424,0.0665,-0.0094
+zoom_rotate_x		= 0.049
+zoom_rotate_y		= 0.0686
+;-----------------------------------------------------------------------------
+;прячем перекрестие прицела в зуме
+zoom_hide_crosshair		= true
+
+zoom_rotate_time		= 0.2
+rotate_time			= 0.25
+
+
+;--------------------------------------
+; Winchester 1300 "боевой"
+;--------------------------------------
+[wpn_winchester_m1]:wpn_wincheaster1300	;Боевой винчестер
+
+$spawn          = "weapons\uniq\wpn_winchester_m1"
+	
+description	= enc_weapons1_wpn-winchester_m1
+inv_name	= wpn-winchester_m1
+inv_name_short	= wpn-winchester_m1
+
+cost			= 9500
+;-----------------------------------------------------------------------------------
+;базовая дисперсия
+fire_dispersion_base		= 0.15		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+disp_rate			= 1.8
+
+cam_relax_speed        		= 10	;скорость возврата в исходное положение
+cam_relax_speed_ai      	= 360
+cam_dispersion          	= 1.95	;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc		= 1.3	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispersion_frac		= 0.7  
+cam_max_angle			= 15.0	;максимальный угол отдачи
+cam_max_angle_horz		= 15.0	;(degree) maximum shot horizontal degree
+cam_step_angle_horz		= 3.0	;(degree) size of step camera moved in horizontal position while shooting
+fire_dispersion_condition_factor= 3.5	;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability		= 0.5	;вероятность осечки при максимальном износе 
+misfire_condition_k		= 0.05
+condition_shot_dec 		= 0.00015
+;-----------------------------------------------------------------------------------
+
+visual                   	= weapons\winchester1300\wpn_winchester1300_m1.ogf
+
+weapon_min_queue_size_far = 1 
+weapon_max_queue_size_far = 2 
+weapon_min_queue_interval_far = 450
+weapon_max_queue_interval_far = 650
+weapon_min_queue_size_medium = 2 
+weapon_max_queue_size_medium = 3 
+weapon_min_queue_interval_medium = 200
+weapon_max_queue_interval_medium = 600
+weapon_min_queue_size_close = 3 
+weapon_max_queue_size_close = 5
+weapon_min_queue_interval_close = 10
+weapon_max_queue_interval_close = 200
+
+; ttc
+hit_power	= 1.2
+hit_impulse	= 90
+fire_distance   = 150
+bullet_speed	= 500
+rpm		= 35
+; end ttc
+
+ammo_mag_size		 	= 5
+
+inv_grid_width     = 6
+inv_grid_height    = 2
+inv_grid_x         = 5
+inv_grid_y         = 26
+
+
+hud                = wpn_winchester_m1_hud
+
+;------------------------------ O.G.S.E. sound remake ------------------------
+snd_draw		= weapons\generic_draw
+snd_holster		= weapons\m88\m88stock_holster
+snd_shoot		= weapons\m88\m88stock_shoot  
+snd_shoot_duplet	= weapons\m88\m88stock_shoot 
+snd_open_weapon		= weapons\draw_silent	
+snd_add_cartridge	= weapons\m88\m88stock_load
+snd_close_weapon	= weapons\m88\m88stock_close
+;-----------------------------------------------------------------------------
+
+[wpn_winchester_m1_hud]:wpn_winchester1300_hud
+
+shell_point		 	= 0.0, 0.0, 0.0
+fire_point			= 0.000000,0.000000,-0.226000
+fire_point2			= 0.000000,0.000000,-0.226000
+position			= 0.008000,0.040000,0.220000
+orientation			= 2.000000,-2.572390,0.000000
+visual                   	= weapons\winchester1300\wpn_winchester1300_m1_hud.ogf
 
 ;смещения HUD для режима приближения
-zoom_offset			= -0.132800,0.086900,0.129000
-zoom_rotate_x			= 0.070200
-zoom_rotate_y			= 0.058200
+zoom_offset			= -0.090400,0.049500,0.060600
+zoom_rotate_x		= 0.040000
+zoom_rotate_y		= 0.051600
 
-;время поворота HUD (сек)
-zoom_rotate_time		= 0.2
-rotate_time			= 0.2
-
-[wpn_winchester_m1]:wpn_wincheaster1300	;Боевой винчестер
-$spawn             				= "weapons\uniq\wpn_winchester_m1"	
-description						= enc_weapons1_wpn-winchester_m1
-inv_name	        			= wpn-winchester_m1
-inv_name_short					= wpn-winchester_m1
-hit_power        				= 0.9
-hit_impulse      				= 250
-ammo_mag_size		 			= 5
-condition_shot_dec 				= 0.00015
-inv_grid_width				= 6
-inv_grid_x						= 0
-inv_grid_y						= 35
-
-snd_draw				= weapons\w1300_close	
-visual                   	= weapons\winchester1300\wpn_mossberg88.ogf
-hud = wpn_mossberg88_hud	
-[wpn_mossberg88_hud]:wpn_winchester1300_hud
-visual                   	= weapons\winchester1300\wpn_mossberg88_hud.ogf
+zoom_rotate_time		= 0.25
+rotate_time			= 0.3

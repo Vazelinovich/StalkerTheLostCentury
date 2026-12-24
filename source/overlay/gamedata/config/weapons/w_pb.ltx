@@ -1,162 +1,169 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;--------------------------------------
+; пистолет бесшумный - "ПБ" (6П9)
+;--------------------------------------
 [wpn_pb]:identity_immunities
-GroupControlSection			= spawn_group
-discovery_dependency	 	= 
-$spawn          			= "weapons\pb"					; option for Level Editor
-$npc						= on		; option for Level Editor
-$prefetch 					= 8
-scheduled       	     	= off              ; option for ALife Simulator
-cform           	        = skeleton
-class           	        = WP_PM
-min_radius      	        = 0
-max_radius      	        = 30
-description					= enc_weapons1_wpn-pb
+GroupControlSection		= spawn_group
+discovery_dependency		= 
+$spawn				= "weapons\pb"		; option for Level Editor
+$npc				= on			; option for Level Editor
+$prefetch			= 8
+scheduled			= off			; option for ALife Simulator
+cform				= skeleton
+class				= WP_PM
+min_radius			= 0
+max_radius			= 20
+description			= enc_weapons1_wpn-pb
 
-ef_weapon_type				= 5
+ef_main_weapon_type		= 0
+ef_weapon_type			= 7
 
 ;-----------------------------------------------------------------------------------
-holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 1.0              ; во сколько раз увеличивается eye_fov
+holder_range_modifier		= 0.7
+holder_fov_modifier		= 1.5
 ;-----------------------------------------------------------------------------------
+cost		= 700
 
-cost						= 300
+ammo_elapsed	= 8
+ammo_mag_size	= 8
+ammo_class	= ammo_9x18_fmj, ammo_9x18_pmm
+tracers		= off
 
-ammo_limit			 		= 120
-ammo_current			 	= 96
-ammo_elapsed			 	= 8
-
-f_mode				= 1
-
-ammo_mag_size			 	= 8;7
-ammo_class			 		= ammo_9x18_fmj, ammo_9x18_pmm
+inv_name	= wpn-pb
+inv_name_short	= wpn-pb
+inv_weight	= 0.97
 	
-hand_dependence			 	= 1
-single_handed				= 1
+inv_grid_width     = 2
+inv_grid_height    = 1
+inv_grid_x         = 15
+inv_grid_y         = 6
 
-slot 				 		= 1
-animation_slot				= 1		; type of the animation that will be used
+kill_msg_x	= 80
+kill_msg_y	= 154
+kill_msg_width	= 49
+kill_msg_height	= 22
 
-inv_name					= wpn-pb
-inv_name_short				= wpn-pb
-inv_weight					= .97
-	
-inv_grid_width				= 2
-inv_grid_height				= 1
-inv_grid_x					= 15
-inv_grid_y					= 6
+hand_dependence	= 1
+single_handed	= 1
 
-kill_msg_x			= 80
-kill_msg_y			= 154
-kill_msg_width		= 49
-kill_msg_height		= 22
+slot		= 1
+animation_slot	= 1						; type of the animation that will be used
 
 ;-----------------------------------------------------------------------------------
 ;базовая дисперсия
-fire_dispersion_base		= 0.175 	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-disp_rate = 1.85
+fire_dispersion_base			= 0.1		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+disp_rate				= 1.85
 
-;отдача
-cam_relax_speed         	= 10;0.6	;скорость возврата в исходное положение
-cam_dispersion          	= 0.195	;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc		= 0	;увеличениe cam_dispersion с каждым выстрелом
-cam_dispertion_frac		= 1.0	;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
-cam_max_angle			= 20.0	;максимальный угол отдачи
-cam_max_angle_horz		= 10.0	;(degree) maximum shot horizontal degree 
-cam_step_angle_horz		= 1.5	;(degree) size of step camera moved in horizontal position while shooting
-
-fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 		= 0.005	;вероятность осечки при максимальном износе
-misfire_condition_k			= 0.05 
-condition_shot_dec 			= 0.0005 ;увеличение износа при каждом выстреле
+cam_relax_speed				= 10;0.6	;скорость возврата в исходное положение
+cam_relax_speed_ai			= 120.75
+cam_dispersion				= 0.195		;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc			= 0		;увеличениe cam_dispersion с каждым выстрелом
+cam_dispertion_frac			= 1.0		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
+cam_max_angle				= 20.0		;максимальный угол отдачи
+cam_max_angle_horz			= 10.0		;(degree) maximum shot horizontal degree 
+cam_step_angle_horz			= 1.5		;(degree) size of step camera moved in horizontal position while shooting
+fire_dispersion_condition_factor	= 1.75		;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability			= 0.001		;вероятность осечки при максимальном износе
+misfire_condition_k			= 0.05
+condition_shot_dec			= 0.0002	;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
 
-direction           	    = 0, 0, 1
-fire_point          	    = 0.0, 0.104, 0.273
+direction			= 0, 0, 1
 
-smoke_particles				= weapons\generic_shoot_00
+fire_point			= 0.000, 0.125, 0.310
 
-shell_point		 			= 0.0, 0.104, 0.03
-shell_dir		 			= 0.0, 0.0, 0.4
-shell_particles	 	= weapons\9x18
+smoke_particles			= amik\weapons\smoke_particles\smoke_particles_02
+
+shell_point			= 0.000, 0.127, 0.030
+shell_dir			= 0.0, 0.0, 0.4
+shell_particles	 		= amik\weapons\9x18\9x18_r_01
  
-rpm_empty_click 			= 200
+rpm_empty_click			= 150
 
-PDM_disp_base 			= 1.0
-PDM_disp_vel_factor 		= 0.9
-PDM_disp_accel_factor 		= 0.9
-PDM_crouch	 		= 1.0
-PDM_crouch_no_acc 		= 1.0
+PDM_disp_base			= 1.0
+PDM_disp_vel_factor		= 0.9
+PDM_disp_accel_factor		= 0.9
+PDM_crouch			= 1.0
+PDM_crouch_no_acc		= 1.0
 
 ; ttc
-hit_power        	= 0.35, 0.37, 0.39, 0.42
-hit_impulse		 	= 55
-hit_type 		 	= fire_wound
-hit_rate	= 1.85
-
-fire_distance    	= 50 ;1000
-bullet_speed		= 340 ;340	;начальная скорость пули
-rpm              	= 260
+hit_power			= 0.7
+hit_impulse			= 28
+hit_type			= fire_wound
+hit_rate			= 1.85
+fire_distance			= 50
+bullet_speed			= 315						;начальная скорость пули
+rpm				= 200						; 30
 ; end ttc
 
-use_aim_bullet				= true		;Поддерживается ли первая суппер пуля
-time_to_aim					= 1.0	
+use_aim_bullet			= true						;Поддерживается ли первая суппер пуля
+time_to_aim			= 1.0	
 
-hud              	        = wpn_pb_hud
-normal           	        = 0, 1, 0
-position         	        = -0.021, -0.07, 0.0
-orientation      	        = 0, 0, 0
+weapon_min_queue_size_far = 4 
+weapon_max_queue_size_far = 4 
+weapon_min_queue_interval_far = 28
+weapon_max_queue_interval_far = 55
+weapon_min_queue_size_medium = 6 
+weapon_max_queue_size_medium = 6 
+weapon_min_queue_interval_medium = 20
+weapon_max_queue_interval_medium = 28 
+weapon_min_queue_size_close = 8 
+weapon_max_queue_size_close = 8
+weapon_min_queue_interval_close = 5
+weapon_max_queue_interval_close = 20
+
+hud				= wpn_pb_hud
+normal				= 0, 1, 0
+position			= -0.026, -0.083, -0.014
+orientation			= 0, 0, 1
 
 ;--STRAP PARAMETERS-----------------------------------------------------------------
-;strap_position         		= -0.1,-0.45,0.2			; position (offset) and orientation of the weapon when it is strapped
-;strap_orientation      		= 1.57,0,0						; (3rd person view)
-;strap_bone0				= bip01_spine2
-;strap_bone1				= bip01_spine1
+visual				= weapons\pb\wpn_pb.ogf
 
-visual           			= weapons\pb\wpn_pb.ogf
-light_disabled				= true
-ph_mass			 		= 1
-
+light_disabled			= true
 
 ;addons
-scope_status				= 0
-silencer_status				= 1
-grenade_launcher_status			= 0
+scope_status			= 0
+silencer_status			= 1
+grenade_launcher_status		= 0
 
-zoom_enabled				= true
-zoom_hide_crosshair			= true						;to hide crosshair in zoom 
-scope_zoom_factor	    		= 55
+zoom_enabled			= true 
+scope_zoom_factor		= 63.3
+zoom_hide_crosshair		= true						;to hide crosshair in zoom
 
-;звуки
-snd_draw			= weapons\generic_draw
-snd_holster			= weapons\generic_holster
-snd_shoot			= weapons\pb_shoot
-snd_empty			= weapons\generic_empty
-snd_reload			= weapons\pm_reload_empty
-snd_close			= weapons\generic_close
-
+snd_draw			= weapons\pb\pb_draw, 0.5
+snd_holster			= weapons\pm\pm_draw, 0.3
+snd_shoot			= weapons\pb\pb_shoot
+snd_shoot1			= weapons\pb\pb_shoot1
+snd_shoot2			= weapons\pb\pb_shoot2
+snd_shoot3			= weapons\pb\pb_shoot3
+snd_empty			= weapons\pb\pb_empty, 0.5
+snd_reload			= weapons\pm\pm_reload, 0.5
+snd_close			= weapons\pb\pb_close, 0.5
+;-----------------------------------------------------------------------------
+;-- HUD DESCRIPTION
+;-----------------------------------------------------------------------------
 [wpn_pb_hud]
-shell_point		    	 	= -0.35, -0.06, 0.07
-fire_point               	= -0.140000,0.010000,0.030000
-fire_bone                	= wpn_body
-orientation              	= 0,0,0
-position                 	= 0,0,0
-visual                   	= weapons\pb\wpn_pb_hud.ogf
+fire_point		= 0.000000,0.010000,-0.130000
+shell_point		= 0.000000,0.000000,-0.270000
+fire_bone               = muzzle
+position		= 0.140000,-0.230000,0.031000
+orientation		= 11.499995,8.499996,0.000000
+visual                  = weapons\pb\wpn_pb_hud.ogf 
 
-anim_holster				= holster
-anim_idle					= idle
-anim_empty					= empty
-anim_reload					= reload_full
-anim_reload_empty			= reload
-anim_draw					= draw
-anim_draw_empty				= draw_empty
-anim_shoot					= shoot1
-anim_shot_last				= shoot_last
-anim_close					= holster
-anim_idle_aim				= idle_aim
-anim_idle_sprint			= idle_sprint
+anim_holster		= pm_holster
+anim_idle		= pm_idle
+anim_empty		= pm_idle_empty
+anim_reload		= pm_reload
+anim_reload_empty	= pm_reload_empty
+anim_draw		= pm_draw
+anim_draw_empty		= pm_draw_empty
+anim_shoot		= pm_shoot
+anim_shot_last		= pm_shoot_last
+anim_close		= pm_idle_empty
+anim_idle_aim		= pm_aim
+anim_idle_sprint	= pm_sprint
 
 ;смещения HUD для режима приближения
-zoom_offset			= -0.132600,0.067400,-0.178000
-zoom_rotate_x		= -0.009300
-zoom_rotate_y		= 0.000600
-
+zoom_offset			= -0.242300,0.127600,-0.065000
+zoom_rotate_x		= 0.148000
+zoom_rotate_y		= 0.196600

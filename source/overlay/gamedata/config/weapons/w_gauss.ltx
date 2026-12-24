@@ -1,173 +1,195 @@
+;--------------------------------------
+; винтовка электромагнитная «Изделие №62 - Gauss Rifle»
+;--------------------------------------
 [wpn_gauss]:identity_immunities
-GroupControlSection	= spawn_group
-discovery_dependency = 
-$spawn                  = "weapons\gauss"	; option for Level Editor
-$npc			 		= on				; option for Level Editor
-$prefetch 		 		= 8
-scheduled               = off              	; option for ALife Simulator
-cform                   = skeleton
-class                   = WP_SVD
-min_radius              = 0
-max_radius              = 50
-description				= enc_weapons1_wpn-gauss
+GroupControlSection		= spawn_group
+discovery_dependency		= 
+$spawn				= "weapons\gauss"				; option for Level Editor
+$npc				= on						; option for Level Editor
+$prefetch			= 8
+scheduled			= off						; option for ALife Simulator
+cform				= skeleton
+class				= WP_SVD
+min_radius			= 20
+max_radius			= 200
+description			= enc_weapons1_wpn-gauss
 
 ef_main_weapon_type		 = 3
 ef_weapon_type			 = 8
 
 ;-----------------------------------------------------------------------------------
-holder_range_modifier	= 2.85           ; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 0.3              ; во сколько раз увеличивается eye_fov
+holder_range_modifier		= 2.5
+holder_fov_modifier		= 0.6
 ;-----------------------------------------------------------------------------------
 
-cost					= 25000
+cost				= 50000
 weapon_class			= sniper_rifle
 
-ammo_limit				= 60
-ammo_current			= 10
-ammo_elapsed			= 0
-
+ammo_elapsed			= 10
 ammo_mag_size			= 10
-ammo_class				= ammo_gauss
+ammo_class			= ammo_gauss
 
-f_mode				= 1
-
-sprint_allowed			= false
-;-----------------------------------------------------------------------------------
-;базовая дисперсия
-fire_dispersion_base		= 0.005 ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor		= 1.4f
-disp_rate = 1.95
-
-;отдача
-cam_relax_speed         	= 3;0.05	;скорость возврата в исходное положение
-cam_dispersion          	= 0.033	;увеличения угла (в градусах) с каждым выстрелом
-cam_max_angle			= 4.0	;максимальный угол отдачи
-cam_max_angle_horz		= 5.0	;(degree) maximum shot horizontal degree 
-cam_step_angle_horz		= 0.5	;(degree) size of step camera moved in horizontal position while shooting
-
-fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 		= 0.0001 ;вероятность осечки при максимальном износе 
-misfire_condition_k			= 0.05
-condition_shot_dec 			= 0.00001 ;увеличение износа при каждом выстреле
-;-----------------------------------------------------------------------------------
-
-hand_dependence 		= 1
-single_handed				= 0
-
-slot 					= 2		; // secondary
-animation_slot			= 2		; type of the animation that will be used
-
-inv_name				= wpn-gauss
+inv_name			= wpn-gauss
 inv_name_short			= wpn-gauss
-inv_weight				= 6.5
+inv_weight			= 5.5
 
 inv_grid_width     = 6
 inv_grid_height    = 2
 inv_grid_x         = 14
-inv_grid_y         = 33
+inv_grid_y         = 29
 
-kill_msg_x			= 166
-kill_msg_y			= 59
-kill_msg_width			= 82
-kill_msg_height			= 23
 
-direction               = 0, 0, 1
+kill_msg_x		= 166
+kill_msg_y		= 59
+kill_msg_width		= 82
+kill_msg_height		= 23
 
-fire_point			= 0.00,0.12,0.69
-flame_particles         	= weapons\generic_weapon_gauss
-shell_point		 	= 0.00,0.12,0.174				; position (3rd person view) for shell to throw out
-smoke_particles	 		= weapons\generic_weapon07	; name of the particles for shells
+hand_dependence			= 1
+single_handed			= 0
+
+slot 				= 2						; // secondary
+animation_slot			= 2						; type of the animation that will be used
+
+sprint_allowed			= true
+
+;-----------------------------------------------------------------------------------
+;базовая дисперсия
+fire_dispersion_base			= 0.005 		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+control_inertion_factor			= 1.3f
+disp_rate				= 1.95
+
+cam_relax_speed				= 3.5		;скорость возврата в исходное положение
+cam_relax_speed_ai			= 120.75
+cam_dispersion				= 0.033		;увеличения угла (в градусах) с каждым выстрелом
+cam_max_angle				= 4.0		;максимальный угол отдачи
+cam_max_angle_horz			= 5.0		;(degree) maximum shot horizontal degree 
+cam_step_angle_horz			= 0.5		;(degree) size of step camera moved in horizontal position while shooting
+fire_dispersion_condition_factor	= 0.5		;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability			= 0.003		;вероятность осечки при максимальном износе 
+misfire_condition_k			= 0.05
+condition_shot_dec			= 0.0007	;увеличение износа при каждом выстреле
+;-----------------------------------------------------------------------------------
+
+direction			= 0, 0, 1
+
+fire_point			= 0.00, 0.12, 0.69
+
+flame_particles			= weapons\generic_weapon_gauss
+smoke_particles			= weapons\generic_weapon07	; name of the particles for shells
+
+shell_point			= 0.000, 0.120, 0.174				; position (3rd person view) for shell to throw out
+
 rpm_empty_click 		= 120
 
-PDM_disp_base 			= 5.0
-PDM_disp_vel_factor 		= 1.8
-PDM_disp_accel_factor 		= 1.0
-PDM_crouch	 		= 1.8
-PDM_crouch_no_acc 		= 1.0
+PDM_disp_base 			= 1.0
+PDM_disp_vel_factor 		= 1.4
+PDM_disp_accel_factor 		= 1.6
+PDM_crouch	 		= 0.8
+PDM_crouch_no_acc 		= 0.6
 
 ; ttc
-hit_power           		= 1.50, 1.50, 1.50, 1.90
-hit_impulse		 	= 300
+hit_power			= 2.2						; 1.5 (исходный вариант)
+hit_impulse			= 15						; 1500 (исходный вариант)
 hit_type 			= fire_wound
-hit_rate	= 1.85
-
-fire_distance           	= 1000
-bullet_speed		 	= 15000	;начальная скорость пули
-rpm                     	= 35
+hit_rate			= 1.85
+fire_distance			= 5000
+bullet_speed			= 15000						;начальная скорость пули
+rpm				= 25
 ; end ttc
 
-hud                     = wpn_gauss_hud
-normal                  = 0, 1, 0
-position                = -0.026, -0.070, 0.0
-orientation             = 0, 0, 0
+use_aim_bullet			= true
+time_to_aim			= 1.0	
+
+hud				= wpn_gauss_hud
+normal				= 0, 1, 0
+position			= -0.026, -0.070, 0.000
+orientation			= 0, 0, 0
+
+weapon_min_queue_size_far = 1 
+weapon_max_queue_size_far = 2 
+weapon_min_queue_interval_far = 450
+weapon_max_queue_interval_far = 650
+weapon_min_queue_size_medium = 3 
+weapon_max_queue_size_medium = 5 
+weapon_min_queue_interval_medium = 200
+weapon_max_queue_interval_medium = 600
+weapon_min_queue_size_close = 6 
+weapon_max_queue_size_close = 10
+weapon_min_queue_interval_close = 10
+weapon_max_queue_interval_close = 200
 
 ;--STRAP PARAMETERS-----------------------------------------------------------------
-;под мишкой
-strap_position         		= -0.26,-0.11,0.15			; position (offset) and orientation of the weapon when it is strapped
-strap_orientation      		= -15,-9,110				; (3rd person view in degrees)
-;под мишкой
-;strap_position         		= -0.20,-0.13,0.25			; position (offset) and orientation of the weapon when it is strapped
-;strap_orientation      		= -50,-13,110				; (3rd person view in degrees)
-;на спине
-;strap_position         		= -0.16,-0.32,0.15			; position (offset) and orientation of the weapon when it is strapped
-;strap_orientation      		= -10,-7,10					; (3rd person view in degrees)
+strap_position			= -0.26, -0.11, 0.15	; -0.20, -0.13, 0.25	; -0.16, -0.32, 0.15	; position (offset) and orientation of the weapon when it is strapped
+strap_orientation		= -15, -9, 110		; -50, -13, 110		; -10, -7, 10		; (3rd person view in degrees)
+strap_bone0			= bip01_spine2
+strap_bone1			= bip01_spine1
 
-strap_bone0					= bip01_spine2
-strap_bone1					= bip01_spine1
+startup_ammo			= 10
+visual				= weapons\gauss\wpn_gauss.ogf
 
-startup_ammo            = 10
-visual                  = weapons\gauss\wpn_gauss.ogf
-
-light_color		 		= 1.3,1.5,2
-light_range		 		= 4.0
-light_var_color		 	= 0.05
-light_var_range		 	= 0.5
-light_time 		 		= 0.5
-
-ph_mass			 		= 3
-;cost			 		= 900
+light_color			= 1.3, 1.5, 2
+light_range			= 4.0
+light_var_color			= 0.05
+light_var_range			= 0.5
+light_time			= 0.5
 
 ;addons
 scope_status			= 1
 silencer_status			= 0
-grenade_launcher_status	= 0
+grenade_launcher_status		= 0
 
 zoom_enabled			= true
-scope_zoom_factor	    = 7.5		;8X
+scope_zoom_factor		= 9.3						; (12x)
+scope_texture			= wpn\scopes\PKS-07
 
-scope_texture			= wpn\wpn_crosshair_l85
+;------------------------------ O.G.S.E. sound remake ------------------------
+snd_draw			= weapons\gauss\gauss_draw
+snd_holster			= weapons\gauss\gauss_holster
+snd_shoot			= weapons\gauss\gauss_shoot
+snd_empty			= weapons\gauss\gauss_empty, 0.5
+snd_reload			= weapons\gauss\gauss_reload, 1.0
 
-scope_name 				= wpn_addon_scope
-scope_x 				= 60
-scope_y 				= -2
+snd_gyro			= weapons\binoculars_gyro
+snd_zoomin			= weapons\binoculars_zoomin
+snd_zoomout			= weapons\binoculars_zoomout
+snd_close			= weapons\generic_close
+;-----------------------------------------------------------------------------
+vision_present			= true
+vis_frame_speed			= 5						; скорость, с которой наводится рамка на цель
+vis_frame_color			= 0.7, 0.7, 0.7, 1.0				; цвет рамки RGBA (A) Не учитывается
+found_snd			= detectors\DA-2_beep1
+;-----------------------------------------------------------------------------
 
-;звуки
-snd_draw				= weapons\generic_draw
-snd_holster				= weapons\generic_holster
-snd_shoot				= weapons\gauss_shoot
-snd_empty				= weapons\gen_empty, 0.5
-snd_reload				= weapons\gauss_reload, 1.0, 1.0
-
- 
+;-----------------------------------------------------------------------------
+;-- HUD DESCRIPTION
+;-----------------------------------------------------------------------------
 [wpn_gauss_hud]
-fire_point			= -0.024000,0.001000,0.140000
-fire_bone 			= wpn_body
-position			= 0.075000,-0.031000,0.144500
-orientation			= 5.282701,3.383809,-0.050000
-visual                  	= weapons\gauss\wpn_gauss_hud.ogf
+allow_inertion		= true
+shell_point		= -0.042, 0.103, 0.267				; position (3rd person view) for shell to throw out
 
-shell_point			= -0.042000,0.103000,0.267000				; position (3rd person view) for shell to throw out
+fire_point		= -0.034000,0.061000,0.235000
+fire_bone		= wpn_body
 
-anim_holster		= holster
-anim_idle		= idle
-anim_idle_aim		= idle
-anim_reload		= reload
-anim_draw		= draw
-anim_shoot		= shoot
-anim_idle_sprint	= sprint
+position		= -0.033000,-0.160000,0.105000
+orientation		= 2.572738,2.000000,0.000000
+visual			= weapons\gauss\wpn_gauss_hud.ogf
+
+anim_draw		= gauss_draw
+anim_holster		= gauss_holster
+anim_idle		= gauss_idle
+anim_idle_aim		= gauss_aim
+anim_reload		= gauss_reload
+anim_shoot		= gauss_shoot
+anim_idle_sprint	= gauss_sprint
 
 ;смещения HUD для режима приближения
-zoom_offset			= -0.090000,0.000000,-0.114500
-zoom_rotate_x		= 0.000000
-zoom_rotate_y		= -0.000000
+zoom_offset		= -0.1028, 0.0000, 0.0300
+zoom_rotate_x		= 0.0168
+zoom_rotate_y		= 0.0164
 
+;прячем перекрестие прицела в зуме
+zoom_hide_crosshair	= true
+
+;время поворота HUD (сек)
+zoom_rotate_time	= 0.4
+rotate_time		= 0.4

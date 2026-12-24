@@ -1,181 +1,185 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 [wpn_sig550]:identity_immunities
-GroupControlSection		= spawn_group
+GroupControlSection	= spawn_group
 discovery_dependency	= 
 $spawn              	= "weapons\sig550"		; option for Level Editor
-$npc					= on				; option for Level Editor
-$prefetch 				= 8
-scheduled				= off				; option for ALife Simulator
+$npc			= on				; option for Level Editor
+$prefetch 		= 8
+scheduled		= off				; option for ALife Simulator
 cform               	= skeleton
-class               	= WP_AK74
-min_radius          	= 30
-max_radius          	= 100
-description				= enc_weapons1_wpn-sig550
-	
-ef_main_weapon_type		= 2
-ef_weapon_type			= 6
-
+class 			= WP_AK74
+min_radius          	= 0
+max_radius          	= 200
+description		= enc_weapons1_wpn-sig550	
+ef_main_weapon_type	= 2
+ef_weapon_type		= 6
+;script_binding 		= bind_anyweapon.init
 ;-----------------------------------------------------------------------------------
 holder_range_modifier	= 1.0		       ; во сколько раз увеличивается eye_range 
 holder_fov_modifier		= 0.7              ; во сколько раз увеличивается eye_fov
 ;-----------------------------------------------------------------------------------
 
 
-cost					= 6500
+cost				= 15000
 weapon_class			= assault_rifle	; Type of the weapon
 	
-ammo_limit				= 210
+ammo_limit			= 210
 ammo_current			= 180
-ammo_elapsed			= 30
+ammo_elapsed			= 20
 	
 ammo_mag_size			= 20
-ammo_class				= ammo_5.56x45_ap,ammo_5.56x45_ss190
+ammo_class			= ammo_5.56x45_ss190, ammo_5.56x45_ap
 grenade_class			= ammo_m209
-fire_modes				= 1, 3, -1
-f_mode				= 2
-
+fire_modes			= 1, 3, -1
 launch_speed			= 0
 hand_dependence			= 1
 single_handed			= 0	
 
-slot 					= 2		; // secondary
+slot 				= 2		; // secondary
 animation_slot			= 2		; type of the animation that will be used
 
 inv_name	        	= wpn-sig550
 inv_name_short			= wpn-sig550
-inv_weight				= 4.0
+inv_weight			= 4.15
 
-inv_grid_width			= 5
-inv_grid_height			= 2
-inv_grid_x				= 5
-inv_grid_y				= 7
+inv_grid_width     = 6
+inv_grid_height    = 2
+inv_grid_x         = 14
+inv_grid_y         = 27
 
-kill_msg_x			= 80
-kill_msg_y			= 59
+kill_msg_x		= 80
+kill_msg_y		= 59
 kill_msg_width		= 87
 kill_msg_height		= 24
 
 ;-----------------------------------------------------------------------------------
 ;базовая дисперсия
-fire_dispersion_base			= 0.075	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor			= 1.4f
-disp_rate = 1.9
+fire_dispersion_base		= 0.075	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+control_inertion_factor		= 1.6f
 
 ;отдача
-cam_relax_speed         		= 6.5 		;скорость возврата в исходное положение
-cam_dispersion          	= 0.377		;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc			= 0.124		;увеличениe cam_dispersion с каждым выстрелом
-cam_dispertion_frac			= 0.85	;0.000001	;0.85		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
-cam_max_angle					= 14.0		;максимальный угол отдачи
-cam_max_angle_horz				= 15.0		;(degree) maximum shot horizontal degree 
-cam_step_angle_horz				= 1.35	;0.18		;(degree) size of step camera moved in horizontal position while shooting
+cam_relax_speed        		= 5.2;0.25	;скорость возврата в исходное положение
+cam_relax_speed_ai         	= 120.75
+cam_dispersion         		= 0.163	;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc		= 0.065	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispertion_frac		= 1.0	;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
+cam_max_angle			= 8.2	;максимальный угол отдачи
+cam_max_angle_horz		= 6.0	;(degree) maximum shot horizontal degree 
+cam_step_angle_horz		= 0.5;0.4	;(degree) size of step camera moved in horizontal position while shooting
 
-fire_dispersion_condition_factor = 0.75	;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 	= 0.0015	;вероятность осечки при максимальном износе 
-misfire_condition_k		= 0.07
-condition_shot_dec 		= 0.0002 ;увеличение износа при каждом выстреле
-;-----------------------------------------------------------------------------------
+fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability 		= 0.004	;вероятность осечки при максимальном износе 
+misfire_condition_k			= 0.05
+condition_shot_dec 			= 0.00015 ;увеличение износа при каждом выстреле
 
 direction              		=  0, 0, 1
-fire_point			= 0.000000,0.137000,0.649000
-fire_point2            		=  0.0, 0.097, 0.722
+fire_point             		=  0,0.223,0.753
+fire_point2            		=  0.0, 0.197, 0.622
 
-flame_particles				= weapons\generic_weapon05
-smoke_particles				= weapons\generic_shoot_00
-grenade_flame_particles		= weapons\generic_weapon01
+flame_particles			= amik\weapons\flame_particles\flame_particles_02
+smoke_particles			= amik\weapons\smoke_particles\smoke_particles_02
+grenade_flame_particles		= amik\weapons\grenade_flame_particles\grenade_flame_particles_00
 	
-shell_point			= -0.020000,0.167000,0.082000
-shell_dir		 			= 0.0, 0.0, 0.4
-shell_particles	 		= weapons\556x45
+shell_point		 	= 0,0.245,0.125
+shell_dir		 	= 0.0, 0.0, 0.4
+shell_particles	 		= amik\weapons\5_56x45\5_56x45_r_00
 
-rpm_empty_click 	 		= 200
+rpm_empty_click 	 	= 200
 
-PDM_disp_base 			= 5.5
+PDM_disp_base 			= 1.0
 PDM_disp_vel_factor 		= 1.45
-PDM_disp_accel_factor 		= 1.3
-PDM_crouch	 				= 1.0
-PDM_crouch_no_acc 			= 1.0
+PDM_disp_accel_factor 		= 1.45
+PDM_crouch	 		= 1.0
+PDM_crouch_no_acc 		= 1.0
+
+weapon_min_queue_size_far = 5 
+weapon_max_queue_size_far = 5 
+weapon_min_queue_interval_far = 450
+weapon_max_queue_interval_far = 650
+weapon_min_queue_size_medium = 15 
+weapon_max_queue_size_medium = 15 
+weapon_min_queue_interval_medium = 200
+weapon_max_queue_interval_medium = 600
+weapon_min_queue_size_close = 25 
+weapon_max_queue_size_close = 30
+weapon_min_queue_interval_close = 10
+weapon_max_queue_interval_close = 200
 
 ; ttc
-hit_power        			= 0.58		;0.54, 0.56, 0.58, 0.62		;0.49, 0.54, 0.57, 0.60
-hit_impulse		 			= 75
-hit_type 					= fire_wound
-hit_rate	= 1.95
+hit_power        	= 0.81
+hit_impulse		= 80
+hit_type 		= fire_wound
 
-fire_distance           	= 650
-bullet_speed				= 980	;начальная скорость пули
-rpm                     	= 700
+fire_distance           = 200
+bullet_speed		= 980	;начальная скорость пули
+rpm                     = 700
 ; end ttc
 
-use_aim_bullet				= false	;true		;Поддерживается ли первая суппер пуля
-time_to_aim					= 1.0	
+use_aim_bullet		= false		;Поддерживается ли первая суппер пуля
+time_to_aim		= 1.0	
 
-hud                      	= wpn_sig550_hud
-normal                   	= 0, 1, 0
+hud                     = wpn_sig550_hud
+normal                  = 0, 1, 0
 
 ;----------------------------------------------------------
 position         	        = -0.026, -0.097, 0.0
 orientation      	        = 0, 0, 0
-
 ;--STRAP PARAMETERS-----------------------------------------------------------------
 ;под мишкой
 strap_position         		= -0.26,-0.11,0.25			; position (offset) and orientation of the weapon when it is strapped
 strap_orientation      		= -15,-9,110				; (3rd person view in degrees)
-strap_bone0					= bip01_spine2
-strap_bone1					= bip01_spine1
+strap_bone0			= bip01_spine2
+strap_bone1			= bip01_spine1
 
 startup_ammo   		        = 90
 visual         		        = weapons\sig550\wpn_sig550.ogf
 	
-light_color					= 0.6,0.5,0.3
-light_range					= 5
-light_var_color				= 0.05
-light_var_range				= 0.5
-light_time 					= 0.2
+light_color			= 0.6,0.5,0.3
+light_range			= 5
+light_var_color			= 0.05
+light_var_range			= 0.5
+light_time 			= 0.2
 
-ph_mass						= 4
-;cost						= 2100
+ph_mass				= 4
 
 ;addons
-scope_status				= 2
-silencer_status				= 2
+scope_status			= 2
+silencer_status			= 2
 grenade_launcher_status		= 2
 
-zoom_enabled				= true						; (on,off)zoom mode (right mouse button)
-scope_zoom_factor	    	= 50						; fov for zoom mode
-
-;zoom_enabled				= true
-;scope_zoom_factor	    	= 15		;SUSAT 4X
-;scope_texture				= wpn\wpn_crosshair_l85
+zoom_enabled			= true						; (on,off)zoom mode (right mouse button)
+scope_zoom_factor	    	= 63.3								; fov for zoom mode
 
 scope_name 			= wpn_addon_scope_susat
-scope_x                     	= 79		; offset in inventory icon
-scope_y                     	= 1
+scope_x 			= 59
+scope_y 			= -4
 silencer_name  			= wpn_addon_silencer
-silencer_x                  	= 231		; offset in inventory icon
-silencer_y                  	= 20
+silencer_x 			= 221
+silencer_y 			= 16
 grenade_launcher_name 		= wpn_addon_grenade_launcher_m203
-grenade_launcher_x          	= 120		; offset in inventory icon
-grenade_launcher_y          	= 34
+grenade_launcher_x 		= 109
+grenade_launcher_y 		= 30
 
 ;звуки
-snd_draw			= weapons\generic_draw
-snd_holster			= weapons\generic_holster
-snd_shoot			= weapons\t_sig550_shot
-snd_empty			= weapons\gen_empty, 0.5
-snd_reload			= weapons\sig550_reload
-snd_shoot_grenade		= weapons\gen_grenshoot
-snd_reload_grenade		= weapons\gen_grenload, 1.0, 0.8
-snd_switch			= weapons\groza_switch, 1.0, 0.5
+snd_draw			= weapons\sig550\sig550_draw
+snd_holster			= weapons\sig550\sig550_holster
+snd_shoot			= weapons\sig550\sig550_shoot
+snd_shoot1			= weapons\sig550\sig550_shoot1  
+snd_shoot2			= weapons\sig550\sig550_shoot2  
+snd_shoot3			= weapons\sig550\sig550_shoot3   
+snd_empty			= weapons\sig550\sig550_empty, 0.5
+snd_reload			= weapons\sig550\sig550_reload
+snd_shoot_grenade		= weapons\m203\M203_grenshoot
+snd_reload_grenade		= weapons\sig550\sig550_grenload
+snd_switch			= weapons\m203\m203_switch, 1.0, 0.5
+snd_silncer_shot		= weapons\sig550\sig550_shot_sil.ogg
 
 ;настройки для глушителя
-silencer_hit_power       	= 0.65
-silencer_hit_impulse	 	= 75
-silencer_fire_distance   	= 130
-silencer_bullet_speed	 	= 315
+silencer_hit_power       	= 0.53
+silencer_hit_impulse	 	= 70
+silencer_fire_distance   	= 150
+silencer_bullet_speed	 	= 600
 
-silencer_smoke_particles 	= weapons\generic_shoot_00
-snd_silncer_shot		= weapons\w_ak74_shot1 
+silencer_smoke_particles 	= amik\weapons\smoke_particles\silencer_smoke_particles_02
 
 silencer_light_color		= 0.6,0.5,0.3
 silencer_light_range		= 0.01
@@ -185,128 +189,500 @@ silencer_light_time 		= 0.2
 
  
 [wpn_sig550_hud]
-shell_point			= 0.000000,0.081000,-0.159500
+shell_point		= -0.005000,0.018000,-0.769000
+shell_dir		= 0.0, 1.0, 0.0
+
+fire_point		= 0.003000,-0.009000,-0.387000
+fire_point2             = 0.003000,-0.109000,-0.387000
+fire_bone		= muzzle
+grenade_bone		= grenade
+
+position		= -0.060000,-0.155000,0.030000
+orientation		= 1.426861,2.572390,0.000000
+
+visual			= weapons\sig550\wpn_sig550_hud.ogf
+
+anim_idle		= sig550_idle
+anim_idle_aim		= sig550_aim
+anim_reload		= sig550_reload
+anim_draw		= sig550_draw
+anim_holster		= sig550_holster
+anim_shoot		= sig550_shoot
+anim_idle_sprint	= sig550_sprint
+			
+anim_idle_g		= sig550_idle_g
+anim_idle_g_aim		= sig550_aim_g
+anim_reload_g		= sig550_reload_g
+anim_shoot_g		= sig550_shoot_g
+anim_switch_grenade_on	= sig550_switch_on
+anim_switch_grenade_off	= sig550_switch_off
+anim_draw_g		= sig550_draw_g
+anim_holster_g		= sig550_holster_g
+
+; attached grenade launcher [NORMAL fire mode]
+anim_idle_gl		= sig550_idle_w_gl
+anim_idle_gl_aim	= sig550_aim_w_gl
+anim_reload_gl		= sig550_reload_w_gl
+anim_draw_gl		= sig550_draw_w_gl
+anim_holster_gl		= sig550_holster_w_gl
+anim_shoot_gl		= sig550_shoot_w_gl
+
+zoom_offset		= -0.091600,0.035500,-0.008200
+zoom_rotate_x		= 0.028300
+zoom_rotate_y		= 0.024800
+
+grenade_normal_zoom_offset		= -0.091600,0.035500,-0.008200
+grenade_normal_zoom_rotate_x		= 0.028300
+grenade_normal_zoom_rotate_y		= 0.024800
+
+grenade_zoom_offset			= -0.101300,-0.122500,-0.058200
+grenade_zoom_rotate_x		= -0.138400
+grenade_zoom_rotate_y		= 0.037500
+
+zoom_hide_crosshair	= true
+allow_inertion		= true
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;ПСЕВДО-S.T.A.L.K.E.R. мод;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;Штурмовой SiG 551 LB
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[wpn_sig_m1]:wpn_sig550
+$spawn              	= "weapons\wpn_sig_m1"		; option for Level Editor
+min_radius          	= 0
+max_radius          	= 170
+description		= enc_weapons1_wpn-sig_m1
+	
+cost			= 13000
+ammo_elapsed		= 30
+	
+ammo_mag_size		= 30
+ammo_class		= ammo_5.56x45_ss190, ammo_5.56x45_ap
+grenade_class		= ammo_m209
+
+fire_modes		= 1,3, -1
+
+slot 			= 2		; // secondary
+animation_slot		= 2		; type of the animation that will be used
+
+inv_name		= wpn-sig_m1
+inv_name_short		= wpn-sig_m1
+inv_weight		= 3.60
+
+inv_grid_width     = 5
+inv_grid_height    = 2
+inv_grid_x         = 0
+inv_grid_y         = 32
+
+;-----------------------------------------------------------------------------------
+;базовая дисперсия
+fire_dispersion_base		= 0.095	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+control_inertion_factor		= 1.1f
+
+;отдача
+cam_relax_speed        		= 5.2;0.25	;скорость возврата в исходное положение
+cam_relax_speed_ai         	= 120.75
+cam_dispersion         		= 0.182		;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc		= 0.111		;увеличениe cam_dispersion с каждым выстрелом
+cam_dispertion_frac		= 1.0		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
+cam_max_angle			= 10.2		;максимальный угол отдачи
+cam_max_angle_horz		= 6.0		;(degree) maximum shot horizontal degree 
+cam_step_angle_horz		= 0.5;0.4	;(degree) size of step camera moved in horizontal position while shooting
+
+fire_dispersion_condition_factor 	= 2.5		;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability 			= 0.004		;вероятность осечки при максимальном износе 
+misfire_condition_k			= 0.05
+condition_shot_dec 			= 0.0002 	;увеличение износа при каждом выстреле
+;-----------------------------------------------------------------------------------
+
+direction              		=  0, 0, 1
+fire_point             		=  0,0.223,0.663
+fire_point2            		=  0.0, 0.097, 0.722
+
+flame_particles			= amik\weapons\flame_particles\flame_particles_03
+smoke_particles			= amik\weapons\smoke_particles\smoke_particles_01
+grenade_flame_particles		= amik\weapons\grenade_flame_particles\grenade_flame_particles_02
+	
+shell_point		 	= 0,0.245,0.125
+shell_dir		 	= 0.0, 0.0, 0.4
+shell_particles	 		= amik\weapons\5_56x45\5_56x45_r_00
+
+rpm_empty_click 	 	= 200
+
+PDM_disp_base 			= 1.0
+PDM_disp_vel_factor 		= 1.45
+PDM_disp_accel_factor 		= 1.45
+PDM_crouch	 		= 1.0
+PDM_crouch_no_acc 		= 1.0
+
+; ttc
+hit_power        	= 0.79
+hit_impulse		= 70
+hit_type 		= fire_wound
+
+fire_distance           = 180
+bullet_speed		= 860	;начальная скорость пули
+rpm                     = 700
+; end ttc
+
+use_aim_bullet		= false		;Поддерживается ли первая суппер пуля
+time_to_aim		= 1.0	
+
+hud                     = wpn_sig_m1_hud
+normal                  = 0, 1, 0
+
+;----------------------------------------------------------
+position         	 = -0.026, -0.097, 0.0
+orientation      	       = 0, 0, 0
+;--STRAP PARAMETERS-----------------------------------------------------------------
+
+visual         		= weapons\sig550\wpn_sig550_m1.ogf
+	
+light_color		= 0.6,0.5,0.3
+light_range		= 5
+light_var_color		= 0.05
+light_var_range		= 0.5
+light_time 		= 0.2
+
+;addons
+scope_status			= 0
+silencer_status			= 2
+grenade_launcher_status		= 0
+
+zoom_enabled			= true						; (on,off)zoom mode (right mouse button)
+scope_zoom_factor	    	= 63.3						; fov for zoom mode
+
+scope_name 			= wpn_addon_scope_susat
+scope_x 			= 78
+scope_y 			= 0
+silencer_name  			= wpn_addon_silencer
+silencer_x 			= 221
+silencer_y 			= 16
+grenade_launcher_name 		= wpn_addon_grenade_launcher_m203
+grenade_launcher_x 		= 109
+grenade_launcher_y 		= 30
+
+;звуки
+snd_draw			= weapons\sig550\sig550_draw
+snd_holster			= weapons\sig550\sig550_holster
+snd_shoot			= weapons\sig550\sig551lb_shot_1  
+snd_shoot1			= weapons\sig550\sig551lb_shot_4  
+snd_shoot2			= weapons\sig550\sig551lb_shot_2  
+snd_shoot3			= weapons\sig550\sig551lb_shot_3  
+snd_empty			= weapons\sig550\sig550_empty, 0.5
+snd_reload			= weapons\sig550\sg550_reload_empty
+snd_shoot_grenade		= weapons\m203\M203_grenshoot
+snd_reload_grenade		= weapons\sig550\sg550_grenload, 1.0, 0.8
+snd_switch			= weapons\sig550\sig550_draw, 1.0, 0.5
+snd_silncer_shot		= weapons\sig550\sig550_shot_sil.ogg
+
+
+;настройки для глушителя
+silencer_hit_power       	= 0.51
+silencer_hit_impulse	 	= 50
+silencer_fire_distance   	= 120
+silencer_bullet_speed	 	= 600
+
+silencer_smoke_particles 	= weapons\generic_shoot_00
+
+silencer_light_color		= 0.6,0.5,0.3
+silencer_light_range		= 0.01
+silencer_light_var_color	= 0.05
+silencer_light_var_range	= 0.5
+silencer_light_time 		= 0.2
+
+[wpn_sig_m1_hud]
+shell_point			= -0.010000,0.000000,-0.750000
 shell_dir			= 0.0, 1.0, 0.0
 
-fire_point			= 0.005000,0.082000,0.251900
-fire_point2              	= -0, 0.052, -0.0781,
+fire_point			= 0.000000,-0.020000,-0.400000
+fire_point2              	= 0,-0.09,-0.5
 fire_bone               	= wpn_body
+position			= -0.054000,-0.140000,0.010000
+orientation			= 2.572738,2.572390,0.000000
+visual                  	= weapons\sig550\wpn_sig550_m1_hud.ogf
 
-position			= 0.115000,-0.137000,0.045000
-orientation			= 1.941313,2.888476,0.000000
-visual                  	= weapons\sig550\wpn_sig550_hud.ogf
+grenade_bone            	= grenade
 
-grenade_bone            	= wpn_grenade
-
-anim_idle			= idle
-anim_idle_aim			= idle_aim
-anim_reload			= reload
-anim_draw			= draw
-anim_holster			= holster
-anim_shoot			= shoot
-anim_idle_sprint		= idle_sprint
+anim_idle			= sg550_idle
+anim_idle_aim			= sg550_aim
+anim_reload			= sg550_reload_empty
+anim_draw			= sg550_draw
+anim_holster			= sg550_holster
+anim_shoot			= sg550_shoot
+anim_idle_sprint		= sg550_sprint
 			
 ;анимации с подключенным подствольником
 ;(режим стрельбы из подствольника)
-anim_idle_g			= idle_g
-anim_idle_g_aim			= idle_aim_g
-anim_reload_g			= reload_g
-anim_shoot_g			= idle_g
-anim_switch_grenade_on		= g_on
-anim_switch_grenade_off		= g_off
-anim_draw_g			= draw_g
-anim_holster_g			= holster_g
+anim_idle_g				= sg550_idle_g
+anim_idle_g_aim				= sg550_aim_g
+anim_reload_g				= sg550_reload_g
+anim_shoot_g				= sg550_shoot_g
+anim_switch_grenade_on			= sg550_switch_on
+anim_switch_grenade_off			= sg550_switch_off
+anim_draw_g				= sg550_draw_g
+anim_holster_g				= sg550_holster_g
 ;(режим обычной стрельбы)			  
-anim_idle_gl			= idle_w_gl
-anim_idle_gl_aim		= idle_aim_w_gl
-anim_reload_gl			= reload_w_gl
-anim_draw_gl			= draw_w_gl
-anim_holster_gl			= holster_w_gl
-anim_shoot_gl			= shoot_w_gl
-
-;прячем перекрестие прицела в зуме
-zoom_hide_crosshair		= true
+anim_idle_gl				= sg550_idle_w_gl
+anim_idle_gl_aim			= sg550_aim_w_gl
+anim_reload_gl				= sg550_reload_w_gl
+anim_draw_gl				= sg550_draw_w_gl
+anim_holster_gl				= sg550_holster_w_gl
+anim_shoot_gl				= sg550_shoot_w_gl
 
 ;смещения HUD для режима приближения
-zoom_offset			= -0.138750,0.046000,-0.099500
-zoom_rotate_x			= 0.033000
-zoom_rotate_y			= 0.034500
-
-;тоже самое, но для прицепленого подствольника
-;режим обычной стрельбы
-
-grenade_normal_zoom_offset	= -0.138750,0.046000,-0.099500
-grenade_normal_zoom_rotate_x	= 0.033000
-grenade_normal_zoom_rotate_y	= 0.034500
+zoom_offset	= -0.090090,0.042040,0.058700
+zoom_rotate_x	= 0.097918
+zoom_rotate_y	= 0.036192
 
 ;режим подствольника
-grenade_zoom_offset			= -0.092000,0.033000,-0.016000 
-grenade_zoom_rotate_x		= -0.063000
-grenade_zoom_rotate_y		= 0.019000
+grenade_zoom_offset		= 0,0,0
+grenade_zoom_rotate_x		= 0
+grenade_zoom_rotate_y		= 0
 
-;время поворота HUD (сек)
-zoom_rotate_time		= 0.2
-rotate_time			= 0.2
+grenade_normal_zoom_offset	= -0.090090,0.042040,0.058700
+grenade_normal_zoom_rotate_x	= 0.097918
+grenade_normal_zoom_rotate_y	= 0.036192
 
-[wpn_sig_m1]:wpn_sig550	;Штурмовой SiG 552 (Магаз 30 патронов, ПГ не цепляется)(Волкодав)
-$spawn					= "weapons\uniq\wpn_sig_m1"	
-description				= enc_weapons1_wpn-sig_m1
-inv_name				= wpn-sig_m1
-inv_name_short				= wpn-sig_m1
-ammo_mag_size		 		= 30
-grenade_launcher_status			= 0
-inv_weight				= 3.0
-condition_shot_dec 			= 0.00005
+;прячем перекрестие прицела в зуме
+zoom_hide_crosshair	= true
+zoom_rotate_time	= 0.30
 
-inv_grid_width     = 4
-inv_grid_height    = 2
-inv_grid_x         = 5
-inv_grid_y         = 31
+[wpn_sig_m2]:identity_immunities
+GroupControlSection	= spawn_group
+discovery_dependency	= 
+$spawn              	= "weapons\wpn_sig_m2"		; option for Level Editor
+$npc			= on				; option for Level Editor
+$prefetch 		= 8
+scheduled		= off				; option for ALife Simulator
+cform               	= skeleton
+class               	= WP_AK74
+min_radius          	= 0
+max_radius          	= 200
+description		= enc_weapons1_wpn-sig_m2
+	
+ef_main_weapon_type	= 2
+ef_weapon_type		= 6
 
-bullet_speed				= 780
-fire_distance           		= 730
+;-----------------------------------------------------------------------------------
+holder_range_modifier	= 1.0		       ; во сколько раз увеличивается eye_range 
+holder_fov_modifier	= 0.7              ; во сколько раз увеличивается eye_fov
+;-----------------------------------------------------------------------------------
+cost		= 19000
+weapon_class	= sniper_rifle	; Type of the weapon
+	
+ammo_limit	= 210
+ammo_current	= 180
+ammo_elapsed	= 20
+	
+ammo_mag_size	= 20
+ammo_class	= ammo_5.56x45_ss190, ammo_5.56x45_ap
+grenade_class	= ammo_m209
 
-scope_x                     = 82		; offset in inventory icon
-scope_y                     = -3
-silencer_x                  = 176		; offset in inventory icon
-silencer_y                  = 19
-snd_shoot				= weapons\n_sig550_shot
-visual 					= weapons\sig550\wpn_sig552.ogf
-hud 					= wpn_sig552_hud
+fire_modes	= 1 
 
-[wpn_sig552_hud]:wpn_sig550_hud
+launch_speed	= 0
 
-visual 					= weapons\sig550\wpn_sig552_hud.ogf
+hand_dependence	= 1
+single_handed	= 0	
 
-zoom_offset		= -0.138750,0.044000,-0.099500
-zoom_rotate_x		= 0.026500
-zoom_rotate_y		= 0.034000
+slot 		= 2		; // secondary
+animation_slot	= 2		; type of the animation that will be used
 
-[wpn_sig_m2]:wpn_sig550	;SiG 550R снайперский (Одиночные патроны, без ПГ)
-$spawn             			= "weapons\uniq\wpn_sig_m2"	
-description						= enc_weapons1_wpn-sig_m2
-inv_name						= wpn-sig_m2
-inv_name_short					= wpn-sig_m2
-scope_status					= 1
-grenade_launcher_status				= 0
-scope_zoom_factor				= 20
-scope_texture					= wpn\wpn_crosshair_sniper
-condition_shot_dec 				= 0.00005
+inv_name	= wpn-sig_m2
+inv_name_short	= wpn-sig_m2
+inv_weight	= 5.65
+
 inv_grid_width     = 6
 inv_grid_height    = 2
-inv_grid_x         = 14
-inv_grid_y         = 31
-use_aim_bullet				= true		;Поддерживается ли первая суппер пуля
-fire_modes				= 1
+inv_grid_x         = 5
+inv_grid_y         = 24
 
-silencer_x                  = 269		; offset in inventory icon
-silencer_y                  = 17
-visual 			= weapons\sig550\wpn_sig550sr.ogf
-hud 					= wpn_sig550sr_hud
-[wpn_sig550sr_hud]:wpn_sig550_hud
 
-visual 			= weapons\sig550\wpn_sig550sr_hud.ogf
+kill_msg_x	= 80
+kill_msg_y	= 59
+kill_msg_width	= 87
+kill_msg_height	= 24
 
-zoom_offset		= -0.138750,0.044000,-0.099500
-zoom_rotate_x		= 0.026500
-zoom_rotate_y		= 0.034000
+;-----------------------------------------------------------------------------------
+;базовая дисперсия
+fire_dispersion_base		= 0.06	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+control_inertion_factor		= 1.84f
+
+;отдача
+cam_relax_speed        		= 3.2;0.25	;скорость возврата в исходное положение
+cam_relax_speed_ai         	= 120.75
+cam_dispersion         		= 0.13		;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc		= 0.098		;увеличениe cam_dispersion с каждым выстрелом
+cam_dispertion_frac		= 0.75		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
+cam_max_angle			= 8.2		;максимальный угол отдачи
+cam_max_angle_horz		= 2.0		;(degree) maximum shot horizontal degree 
+cam_step_angle_horz		= 0.2;0.4	;(degree) size of step camera moved in horizontal position while shooting
+
+fire_dispersion_condition_factor 	= 2.5	;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability 			= 0.004	;вероятность осечки при максимальном износе 
+misfire_condition_k			= 0.05
+condition_shot_dec 			= 0.0002 ;увеличение износа при каждом выстреле
+;-----------------------------------------------------------------------------------
+
+direction              	=  0, 0, 1
+fire_point		= 0.000000,0.120000,0.910000
+fire_point2            	=  0.0, 0.097, 0.722
+
+flame_particles			= amik\weapons\flame_particles\flame_particles_05
+smoke_particles			= amik\weapons\smoke_particles\smoke_particles_01
+grenade_flame_particles		= amik\weapons\grenade_flame_particles\grenade_flame_particles_00
+	
+shell_point		= -0.00000,0.167000,0.177000
+shell_dir		= 0.0, 0.0, 0.4
+shell_particles	 	= amik\weapons\5_56x45\5_56x45_r_00
+
+rpm_empty_click 	= 200
+
+PDM_disp_base 		= 2.5
+PDM_disp_vel_factor 	= 1.45
+PDM_disp_accel_factor 	= 1.45
+PDM_crouch	 	= 1.0
+PDM_crouch_no_acc 	= 1.0
+
+; ttc
+hit_power        	= 0.88
+hit_impulse		= 90
+hit_type 		= fire_wound
+
+fire_distance           = 200
+bullet_speed		= 980	;начальная скорость пули
+rpm                     = 240
+; end ttc
+
+use_aim_bullet		= true		;Поддерживается ли первая суппер пуля
+time_to_aim		= 1.0	
+
+hud                     = wpn_sig_m2_hud
+normal                  = 0, 1, 0
+
+;----------------------------------------------------------
+position         	        = -0.026, -0.097, 0.0
+orientation      	        = 0, 0, 0
+;--STRAP PARAMETERS-----------------------------------------------------------------
+;под мишкой
+strap_position         		= -0.26,-0.11,0.25			; position (offset) and orientation of the weapon when it is strapped
+strap_orientation      		= -15,-9,110				; (3rd person view in degrees)
+strap_bone0			= bip01_spine2
+strap_bone1			= bip01_spine1
+
+startup_ammo   		= 90
+visual         		= weapons\sig550\wpn_sig550_m2.ogf
+	
+light_color		= 0.6,0.5,0.3
+light_range		= 5
+light_var_color		= 0.05
+light_var_range		= 0.5
+light_time 		= 0.2
+
+ph_mass			= 4
+
+;addons
+scope_status		= 1
+silencer_status		= 2
+grenade_launcher_status	= 0
+
+zoom_enabled		= true						; (on,off)zoom mode (right mouse button)
+scope_zoom_factor	= 18.7						; fov for zoom mode
+scope_texture		= wpn\scopes\zf3
+
+scope_name 			= wpn_addon_scope_susat
+scope_x 			= 78
+scope_y 			= 0
+silencer_name  			= wpn_addon_silencer
+silencer_x 			= 221
+silencer_y 			= 16
+grenade_launcher_name 		= wpn_addon_grenade_launcher_m203
+grenade_launcher_x 		= 109
+grenade_launcher_y 		= 30
+
+;звуки
+snd_draw			= weapons\sig550\sig550_draw
+snd_holster			= weapons\sig550\sig550_holster
+snd_shoot			= weapons\sig550\sig550sn_shot_1
+snd_shoot1			= weapons\sig550\sig550sn_shot_2  
+snd_shoot2			= weapons\sig550\sig550sn_shot_3 
+snd_shoot3			= weapons\sig550\sig550sn_shot_4  
+snd_empty			= weapons\sig550\sig550_empty, 0.5
+snd_reload			= weapons\sig550\sg550_reload
+snd_shoot_grenade		= weapons\m203\M203_grenshoot
+snd_reload_grenade		= weapons\sig550\sg550_grenload, 1.0, 0.8
+snd_switch			= weapons\sig550\sig550_draw, 1.0, 0.5
+snd_silncer_shot		= weapons\sig550\sig550_shot_sil.ogg
+
+;настройки для глушителя
+silencer_hit_power       	= 0.53
+silencer_hit_impulse	 	= 80
+silencer_fire_distance   	= 150
+silencer_bullet_speed	 	= 600
+
+silencer_smoke_particles 	= weapons\generic_shoot_00
+
+silencer_light_color		= 0.6,0.5,0.3
+silencer_light_range		= 0.01
+silencer_light_var_color	= 0.05
+silencer_light_var_range	= 0.5
+silencer_light_time 		= 0.2
+
+[wpn_sig_m2_hud]
+shell_point			= 0.020000,0.020000,0.020000
+shell_dir			= 0.0, 1.0, 0.0
+
+fire_point			= 0.010000,0.052000,0.364000
+fire_point2              	= 0.300000,0.500000,0.500000
+fire_bone               	= wpn_body
+
+position			= -0.036000,-0.160000,0.070000
+orientation			= 2.000000,3.072144,0.149999
+
+visual                  	= weapons\sig550\wpn_sig550_m2_hud.ogf
+
+grenade_bone            	= joint13
+
+anim_idle			= lancew_sg550_idle
+anim_idle_aim			= lancew_sg550_idle_aim
+anim_reload			= lancew_sg550_reload
+anim_draw			= lancew_sg550_draw
+anim_holster			= lancew_sg550_holster
+anim_shoot			= lancew_sg550_shoot
+anim_idle_sprint		= lancew_sg550_sprint
+			
+;анимации с подключенным подствольником
+;(режим стрельбы из подствольника)
+anim_idle_g			= lancew_sg550_idle_g
+anim_idle_g_aim			= lancew_sg550_idle_aim_g
+anim_reload_g			= lancew_sg550_reload_g
+anim_shoot_g			= lancew_sg550_shoot_g
+anim_switch_grenade_on		= lancew_sg550_switch_on
+anim_switch_grenade_off		= lancew_sg550_switch_off
+anim_draw_g			= lancew_sg550_draw_g
+anim_holster_g			= lancew_sg550_holster_g
+;(режим обычной стрельбы)			  
+anim_idle_gl			= lancew_sg550_idle_w_gl
+anim_idle_gl_aim		= lancew_sg550_idle_aim_w_gl
+anim_reload_gl			= lancew_sg550_reload_w_gl
+anim_draw_gl			= lancew_sg550_draw_w_gl
+anim_holster_gl			= lancew_sg550_holster_w_gl
+anim_shoot_gl			= lancew_sg550_shoot_w_gl
+
+;смещения HUD для режима приближения
+zoom_offset			= -0.118840,0.042250,0.022500
+zoom_rotate_x		= 0.063800
+zoom_rotate_y		= 0.034980
+
+;прячем перекрестие прицела в зуме
+zoom_hide_crosshair	= true
+
+;режим подствольника
+grenade_zoom_offset	= -0.058500,-0.091000,0.000000
+grenade_zoom_rotate_x	= -0.122500
+grenade_zoom_rotate_y	= 0.010000
+
+grenade_normal_zoom_offset	= -0.055640,0.063750,-0.129500
+grenade_normal_zoom_rotate_x	= 0.030200
+grenade_normal_zoom_rotate_y	= 0.008880
