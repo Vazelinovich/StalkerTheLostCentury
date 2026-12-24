@@ -40,7 +40,6 @@ function actor_binder:net_spawn(data)
 	end
 
 	db.add_actor(self.object)
-	get_console():execute("fov 85")
 	
 	if self.st.disable_input_time == nil then
 		level.enable_input()
@@ -214,7 +213,6 @@ end
 ----------------------------------------------------------------------------------------------------------------------
 function actor_binder:update(delta)
 	object_binder.update(self, delta)
-	self:weapon_fov_check()
 
 	-- DEBUG slowdown
 --	slowdown.update()
@@ -449,17 +447,3 @@ end
 
 test_section_iteration("system.ltx","space_restrictor")
 /**/
-
--- ѕотер€нный век: FOV 85 дл€ оружи€, 67.5 дл€ бинокл€ и ножа
-function actor_binder:weapon_fov_check()
-	local item = db.actor and db.actor:active_item()
-	local f = 85
-	if item ~= nil and item:section() ~= nil then
-		local sec = item:section()
-		if sec == "wpn_binoc" or sec == "wpn_knife" then f = 67.5 end
-	end
-	if self.fov_current ~= f then
-		self.fov_current = f
-		get_console():execute("fov " .. tostring(f))
-	end
-end
