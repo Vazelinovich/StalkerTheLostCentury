@@ -29,12 +29,16 @@ ammo_limit		 			= 60
 ammo_current		 		= 10
 ammo_elapsed		 		= 0
 
+f_mode				= 1
+
 ammo_mag_size		 		= 6
-ammo_class		 			= ammo_12x70_buck, ammo_12x76_zhekan, ammo_12x76_dart
+ammo_class		 			= ammo_12x76_dart,ammo_12x76_zhekan,ammo_12x70_buck
 
 ;-----------------------------------------------------------------------------------
 ;базовая дисперсия
-fire_dispersion_base		= 0.25  ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+fire_dispersion_base		= 0.3  ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+control_inertion_factor		= 1.3f
+disp_rate = 1.8
 
 ;отдача
 cam_relax_speed         	= 7.0	;скорость возврата в исходное положение
@@ -88,13 +92,14 @@ PDM_crouch_no_acc 		= 1.0
 
 ; ttc
 
-hit_power        			= 0.83, 0.87, 0.90, 0.93
-hit_impulse      			= 240
+hit_power        			= 0.73, 0.87, 0.90, 0.93
+hit_impulse      			= 140
 hit_type 					= fire_wound
+hit_rate	= 2.0
 
 fire_distance            	= 50
 bullet_speed			 	= 400			;начальная скорость пули
-rpm                      	= 100 ;70            ;60 = 1 секунда
+rpm                      	= 70            ;60 = 1 секунда
 ; end ttc
 
 hud                      	= wpn_winchester1300_hud
@@ -130,43 +135,64 @@ zoom_enabled				= true
 scope_zoom_factor	    	= 55
 
 ;звуки
-snd_draw					= weapons\generic_draw
-snd_holster					= weapons\generic_holster
-snd_shoot					= weapons\tm_spas12_shot      ;toz34_shoot
-snd_empty					= weapons\generic_empty
-snd_reload					= weapons\toz34_reload
-snd_shoot_duplet			= weapons\toz34_shoot_both
+snd_draw			= weapons\generic_draw
+snd_holster			= weapons\generic_holster
+snd_shoot			= weapons\w1300_shot 
+snd_empty			= weapons\generic_empty
+snd_reload			= weapons\toz34_reload
+snd_shoot_duplet		= weapons\toz34_shoot_both
 
-snd_open_weapon				= weapons\w1300_open		;
-snd_add_cartridge			= weapons\w1300_load		;was gen_grenload
-snd_close_weapon			= weapons\w1300_close		;
+snd_open_weapon			= weapons\w1300_open		
+snd_add_cartridge		= weapons\w1300_cartrige_load		
+snd_close_weapon		= weapons\w1300_close		
  
 [wpn_winchester1300_hud]
-shell_point		 			= 0.0, 0.0, 0.0
-fire_point      			= 0.000000,0.125000,0.315000
-fire_point2				    = 0.000000,0.125000,0.315000
-fire_bone                	= wpn_body
-orientation              	= 0, 0, 0
-position                 	= 0, 0, 0
+shell_point		 	= 0.0, 0.0, 0.0
+fire_point 			= 0.00, 0.10, 0.31
+fire_bone 			= wpn_body
+
+position			= 0.120100,-0.142000,-0.080000
+orientation			= 3.370636,4.030244,0.000000
+
 visual                   	= weapons\winchester1300\wpn_winchester1300_hud.ogf
 
-anim_idle					= idle
-anim_reload					= draw
-anim_draw					= draw
-anim_holster				= holster
-anim_shoot					= shoot
-anim_shoot_both 			= shoot
-anim_idle_aim				= idle_aim
-anim_idle_sprint			= idle_sprint
+anim_idle			= idle
+anim_reload			= draw
+anim_draw			= draw
+anim_holster			= holster
+anim_shoot			= shoot
+anim_shoot_both 		= shoot
+anim_idle_aim			= idle_aim
+anim_idle_sprint		= idle_sprint
 
-
-anim_open_weapon			= reload1
-anim_add_cartridge			= reload2
-anim_close_weapon			= reload3
+anim_open_weapon		= reload_1
+anim_add_cartridge		= reload_2
+anim_close_weapon		= reload_3
 
 ;смещения HUD для режима приближения
-zoom_offset			= -0.120200,0.049100,-0.002000
-zoom_rotate_x		= 0.063400
-zoom_rotate_y		= 0.000500
+zoom_offset			= -0.132800,0.086900,0.129000
+zoom_rotate_x			= 0.070200
+zoom_rotate_y			= 0.058200
+
 ;время поворота HUD (сек)
-;zoom_rotate_time			= 0.7
+zoom_rotate_time		= 0.2
+rotate_time			= 0.2
+
+[wpn_winchester_m1]:wpn_wincheaster1300	;Боевой винчестер
+$spawn             				= "weapons\uniq\wpn_winchester_m1"	
+description						= enc_weapons1_wpn-winchester_m1
+inv_name	        			= wpn-winchester_m1
+inv_name_short					= wpn-winchester_m1
+hit_power        				= 0.9
+hit_impulse      				= 250
+ammo_mag_size		 			= 5
+condition_shot_dec 				= 0.00015
+inv_grid_width				= 6
+inv_grid_x						= 0
+inv_grid_y						= 35
+
+snd_draw				= weapons\w1300_close	
+visual                   	= weapons\winchester1300\wpn_mossberg88.ogf
+hud = wpn_mossberg88_hud	
+[wpn_mossberg88_hud]:wpn_winchester1300_hud
+visual                   	= weapons\winchester1300\wpn_mossberg88_hud.ogf

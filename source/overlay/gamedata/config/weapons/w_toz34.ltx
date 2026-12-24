@@ -13,7 +13,7 @@ max_radius               = 50
 description				= enc_weapons1_wpn-toz34
 
 ef_main_weapon_type			= 1
-ef_weapon_type				= 7
+ef_weapon_type				= 6
 
 ;-----------------------------------------------------------------------------------
 holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range 
@@ -27,13 +27,16 @@ ammo_limit		 = 60
 ammo_current		 = 10
 ammo_elapsed		 = 0
 
+f_mode				= 1
+
 ammo_mag_size		 = 2
-ammo_class		 = ammo_12x70_buck, ammo_12x76_zhekan,ammo_12x76_dart 
+ammo_class		 			= ammo_12x76_dart,ammo_12x76_zhekan,ammo_12x70_buck
 
 ;-----------------------------------------------------------------------------------
 ;базовая дисперсия
-fire_dispersion_base		= 0.2  	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+fire_dispersion_base		= 0.24  	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
 control_inertion_factor		= 1.3f
+disp_rate = 1.8
 
 ;отдача
 cam_relax_speed         	= 7.0	;скорость возврата в исходное положение
@@ -46,6 +49,7 @@ cam_step_angle_horz		= 2.5	;(degree) size of step camera moved in horizontal pos
 
 fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
 misfire_probability 		= 0.005	;вероятность осечки при максимальном износе 
+misfire_condition_k			= 0.05
 condition_shot_dec 		= 0.00170 ;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
 
@@ -85,13 +89,14 @@ PDM_crouch	 		= 1.0
 PDM_crouch_no_acc 		= 1.0
 
 ; ttc
-hit_power        		= 1.5
-hit_impulse      		= 240
+hit_power        		= 0.9
+hit_impulse      		= 140
 hit_type 			= fire_wound
+hit_rate	= 2.0
 
-fire_distance            	= 1000
-bullet_speed			= 340	;начальная скорость пули
-rpm                      	= 1000
+fire_distance            	= 50
+bullet_speed			= 420	;начальная скорость пули
+rpm                      	= 200
 ; end ttc
 
 hud                      	= wpn_shotgun_hud
@@ -131,55 +136,66 @@ snd_draw			= weapons\generic_draw
 snd_holster			= weapons\generic_holster
 snd_shoot			= weapons\tm_toz34_shot  
 snd_empty			= weapons\generic_empty
-snd_reload			= weapons\toz34_reload
-snd_shoot_duplet	= weapons\tm_toz34_shot_both
+snd_reload			= weapons\toz34_reload_both
+snd_shoot_duplet		= weapons\tm_toz34_shot_both
 
-snd_shoot_1					= weapons\tm_toz34_shot
-snd_reload_1				= weapons\toz34_reload_one		;reload left
+snd_shoot_1			= weapons\tm_toz34_shot
+snd_reload_1			= weapons\toz34_reload_one		;reload left
  
 [wpn_shotgun_hud]
-shell_point		 = 0.0, 0.0, 0.0
-fire_point               = 0.0, 0.0, 0.06
-fire_point2              = 0.0, 0.0, 0.06
-fire_bone                = wpn_barrel_0
-orientation              = 0, 0, 0
-position                 = 0, 0, 0
-visual                   = weapons\toz34\wpn_toz34_hud.ogf
+shell_point		= 0.0, 0.0, 0.0
+fire_point              = 0.0,0.01,-0.305001
+fire_point2             = 0.0,-0.02,-0.3
+fire_bone               = muzzle
 
-;anim_idle		= idle
-;anim_reload		= reload
-;anim_draw		= draw
-;anim_holster	= holster
-;anim_shoot		= shoot
-;anim_shoot_both = shoot_both
-;anim_idle_aim	= idle_aim
+orientation		= 2,2,0.00
+position		= -0.1365,-0.13,-0.01
+visual                  = weapons\toz34\wpn_toz34_hud.ogf
 
+anim_idle		= toz34_idle
+anim_reload		= toz34_reload_both
+anim_draw		= toz34_draw
+anim_holster		= toz34_holster
+anim_shoot		= toz34_shoot
+anim_shoot_both 	= toz34_shoot
+anim_idle_aim		= toz34_idle_aim
+anim_idle_sprint	= toz34_sprint
 
-anim_idle					= idle
-anim_reload					= reload ;reload both
-anim_draw					= draw
-anim_holster				= holster
-anim_shoot					= shoot1
-anim_shoot_both 			= shoot1
-anim_idle_aim				= idle_aim
-anim_idle_sprint			= idle_sprint
+anim_reload_1		= toz34_reload_one
+anim_shoot_1		= toz34_shoot
 
-anim_reload_1				= reload_one
-anim_shoot_1				= shoot1
+anim_idle_1		= toz34_idle
+anim_idle_2		= toz34_idle
 
-anim_idle_1					= idle
-anim_idle_2					= idle
-
-anim_zoomed_idle_1			= idle_aim
-anim_zoomedidle_2			= idle_aim
+anim_zoomed_idle_1	= toz34_idle_aim
+anim_zoomedidle_2	= toz34_idle_aim
 
 
 ;смещения HUD для режима приближения
-zoom_offset			= -0.126600,0.049000,0.000000
-zoom_rotate_x		= 0.044000
-zoom_rotate_y		= 0.017000
-;время поворота HUD (сек)
-;zoom_rotate_time	= 0.7
+zoom_offset		= -0.0876,0.049,0.07
+zoom_rotate_x		= 0.0265
+zoom_rotate_y		= 0.0345
 
+[hunters_toz]:wpn_toz34
+$spawn                  = "devices\uniq\hunters_toz"					; option for Level Editor
+description		= enc_weapons1_wpn-toz34h
+inv_name		= wpn-toz34h
+inv_name_short  	= wpn-toz34h
+inv_grid_width     = 6
+inv_grid_height    = 2
+inv_grid_x         = 14
+inv_grid_y         = 29
 
+cam_dispersion		= 0.585
+cam_step_angle_horz	= 0.1
+condition_shot_dec 				= 0.00055
+scope_status		= 1
+scope_zoom_factor	= 12		;1P21-AMK 5X
 
+scope_texture		= wpn\wpn_crosshair_4x34
+visual                  = weapons\toz34\wpn_toz_hunter.ogf
+hud                     = wpn_hunters_toz_hud
+snd_shoot		= weapons\n_toz34_shot 
+ 
+[wpn_hunters_toz_hud]:wpn_shotgun_hud
+visual                  = weapons\toz34\wpn_toz_hunter_hud.ogf

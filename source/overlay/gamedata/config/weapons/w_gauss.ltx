@@ -29,11 +29,14 @@ ammo_elapsed			= 0
 ammo_mag_size			= 10
 ammo_class				= ammo_gauss
 
+f_mode				= 1
+
 sprint_allowed			= false
 ;-----------------------------------------------------------------------------------
 ;базова€ дисперси€
 fire_dispersion_base		= 0.005 ;угол (в градусах) базовой дисперсии оружи€ (оружи€ зажатого в тисках)
 control_inertion_factor		= 1.4f
+disp_rate = 1.95
 
 ;отдача
 cam_relax_speed         	= 3;0.05	;скорость возврата в исходное положение
@@ -56,34 +59,41 @@ animation_slot			= 2		; type of the animation that will be used
 
 inv_name				= wpn-gauss
 inv_name_short			= wpn-gauss
-inv_weight				= 5.5
+inv_weight				= 6.5
 
-inv_grid_width			= 5
-inv_grid_height			= 2
-inv_grid_x				= 10
-inv_grid_y				= 6
+inv_grid_width     = 6
+inv_grid_height    = 2
+inv_grid_x         = 14
+inv_grid_y         = 33
 
 kill_msg_x			= 166
 kill_msg_y			= 59
-kill_msg_width		= 82
-kill_msg_height		= 23
+kill_msg_width			= 82
+kill_msg_height			= 23
 
 direction               = 0, 0, 1
 
-fire_point				= 0.00,0.12,0.69
-flame_particles         = weapons\generic_weapon_gauss
-shell_point		 		= 0.00,0.12,0.174				; position (3rd person view) for shell to throw out
+fire_point			= 0.00,0.12,0.69
+flame_particles         	= weapons\generic_weapon_gauss
+shell_point		 	= 0.00,0.12,0.174				; position (3rd person view) for shell to throw out
 smoke_particles	 		= weapons\generic_weapon07	; name of the particles for shells
 rpm_empty_click 		= 120
 
+PDM_disp_base 			= 5.0
+PDM_disp_vel_factor 		= 1.8
+PDM_disp_accel_factor 		= 1.0
+PDM_crouch	 		= 1.8
+PDM_crouch_no_acc 		= 1.0
+
 ; ttc
-hit_power           = 1.10, 1.10, 1.10, 1.60
+hit_power           		= 1.50, 1.50, 1.50, 1.90
 hit_impulse		 	= 300
 hit_type 			= fire_wound
+hit_rate	= 1.85
 
 fire_distance           	= 1000
 bullet_speed		 	= 15000	;начальна€ скорость пули
-rpm                     	= 30
+rpm                     	= 35
 ; end ttc
 
 hud                     = wpn_gauss_hud
@@ -123,7 +133,7 @@ silencer_status			= 0
 grenade_launcher_status	= 0
 
 zoom_enabled			= true
-scope_zoom_factor	    = 15		;ѕ—ќ-1 4X
+scope_zoom_factor	    = 7.5		;8X
 
 scope_texture			= wpn\wpn_crosshair_l85
 
@@ -132,7 +142,7 @@ scope_x 				= 60
 scope_y 				= -2
 
 ;звуки
-snd_draw				= weapons\svd_draw
+snd_draw				= weapons\generic_draw
 snd_holster				= weapons\generic_holster
 snd_shoot				= weapons\gauss_shoot
 snd_empty				= weapons\gen_empty, 0.5
@@ -140,26 +150,24 @@ snd_reload				= weapons\gauss_reload, 1.0, 1.0
 
  
 [wpn_gauss_hud]
-
-
-fire_point			= -0.044000,0.111000,0.155000
-fire_bone               = wpn_body
-orientation             = 0, 0, 0
-position                = 0, 0, 0
-visual                  = weapons\gauss\wpn_gauss_hud.ogf
+fire_point			= -0.024000,0.001000,0.140000
+fire_bone 			= wpn_body
+position			= 0.075000,-0.031000,0.144500
+orientation			= 5.282701,3.383809,-0.050000
+visual                  	= weapons\gauss\wpn_gauss_hud.ogf
 
 shell_point			= -0.042000,0.103000,0.267000				; position (3rd person view) for shell to throw out
 
-
-anim_holster	= holster
+anim_holster		= holster
 anim_idle		= idle
-anim_idle_aim	= idle
+anim_idle_aim		= idle
 anim_reload		= reload
 anim_draw		= draw
 anim_shoot		= shoot
+anim_idle_sprint	= sprint
 
 ;смещени€ HUD дл€ режима приближени€
-zoom_offset			= -0.020000,-0.030000,0.030000
+zoom_offset			= -0.090000,0.000000,-0.114500
 zoom_rotate_x		= 0.000000
-zoom_rotate_y		= -0.020000
+zoom_rotate_y		= -0.000000
 

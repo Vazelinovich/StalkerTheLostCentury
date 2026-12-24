@@ -19,21 +19,24 @@ holder_range_modifier	= 2.15               ; во сколько раз увеличивается eye_ra
 holder_fov_modifier		= 0.3              ; во сколько раз увеличивается eye_fov
 ;-----------------------------------------------------------------------------------
 
-cost					= 10000
+cost				= 10000
 weapon_class			= sniper_rifle
 
-ammo_limit		 		= 60
+ammo_limit		 	= 60
 ammo_current			= 10
 ammo_elapsed		 	= 0
 
-ammo_mag_size		 	= 10
-ammo_class		 		= ammo_7.62x54_7h1, ammo_7.62x54_7h14, ammo_7.62x54_ap 
+f_mode				= 1
 
-sprint_allowed			= false
+ammo_mag_size		 	= 10
+ammo_class		 	= ammo_7.62x54_7h14,ammo_7.62x54_ap,ammo_7.62x54_7h1
+
+sprint_allowed			= true
 ;-----------------------------------------------------------------------------------
 ;базовая дисперсия
-fire_dispersion_base		= 0.025	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+fire_dispersion_base		= 0.022 ;0.051	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
 control_inertion_factor		= 1.6f
+disp_rate = 1.85
 
 ;отдача
 cam_relax_speed         	= 4.25	;скорость возврата в исходное положение
@@ -43,12 +46,12 @@ cam_dispersion_inc		= 0.325	;увеличениe cam_dispersion с каждым выстрелом
 cam_dispertion_frac		= 1.0	;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
 cam_max_angle			= 12.0	;максимальный угол отдачи
 cam_max_angle_horz		= 3.0	;(degree) maximum shot horizontal degree 
-cam_step_angle_horz		= 0.6	;(degree) size of step camera moved in horizontal position while shooting
+cam_step_angle_horz		= 1.8	;(degree) size of step camera moved in horizontal position while shooting
 
 fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 	= 0.005	;вероятность осечки при максимальном износе 
+misfire_probability 	= 0.006	;вероятность осечки при максимальном износе 
 misfire_condition_k		= 0.05
-condition_shot_dec 		= 0.0002 ;увеличение износа при каждом выстреле
+condition_shot_dec 		= 0.000003 ;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
 
 hand_dependence 		= 1
@@ -81,22 +84,23 @@ rpm_empty_click 	 	= 200
 
 shell_point		 		= 0.0, 0.128, 0.0
 shell_dir		 		= 0.0, 0.0, 0.4
-shell_particles	 		= weapons\generic_shells
+shell_particles	 		= weapons\762x54
 
 PDM_disp_base 			= 4.0
-PDM_disp_vel_factor 		= 0.8
+PDM_disp_vel_factor 		= 1.8
 PDM_disp_accel_factor 		= 1.0
-PDM_crouch	 		= 1.0
-PDM_crouch_no_acc 		= 1.0
+PDM_crouch	 		= 2.0
+PDM_crouch_no_acc 		= 4.0
 
 ; ttc
-hit_power          = 0.80, 0.85, 0.90, 1.00
-hit_impulse	       = 170
+hit_power           = 0.68, 0.73, 0.76, 0.80 ; 0.85, 0.89, 0.96, 1.12
+hit_impulse		 	= 92
 hit_type 		   = fire_wound
+hit_rate	= 1.95
 
-fire_distance           	= 1000
-bullet_speed			= 830	;начальная скорость пули
-rpm                     	= 250
+fire_distance           	= 205   ;КОЭФФИЦИЕНТ максимальной дистанции выстрела (АМК-мод)
+bullet_speed		 		= 412	;КОЭФФИЦИЕНТ начальной скорости пули (АМК-мод)
+rpm                     	= 150
 ; end ttc
 
 use_aim_bullet				= true		;Поддерживается ли первая суппер пуля
@@ -128,12 +132,12 @@ silencer_status			= 0
 grenade_launcher_status	= 0
 zoom_enabled			= true
 
-scope_texture			= wpn\wpn_crosshair
+scope_texture			= wpn\wpn_crosshair_pso3
 zoom_enabled			= true
-scope_zoom_factor	    = 15		;ПСО-1 4X
+scope_zoom_factor	    = 15		;ПСО1M1-AMK 4X
 
 ;звуки
-snd_draw				= weapons\svu_draw
+snd_draw				= weapons\generic_draw
 snd_holster				= weapons\generic_holster
 snd_shoot				= weapons\t_svu_shot         ;svu_shoot
 snd_empty				= weapons\gen_empty, 0.5
@@ -144,26 +148,32 @@ snd_close				= weapons\generic_close
  
 [wpn_svu_hud]
 
-shell_point          	= -0.15, -0.02, 0.05
-shell_dir		 		= 0.0, 1.0, 0.0
+shell_point		= 0.015000,0.060000,-0.330000
+shell_dir		= 0.0, 1.0, 0.0
 
-fire_point			= -0.070000,-0.050000,0.080000
+fire_point		= 0.013000,0.043000,0.460000
 fire_bone               = wpn_body
-orientation             = 0, 0, 0
-position                = 0, 0, 0
+position		= 0.140000,-0.152000,0.185000
+orientation		= 4.795772,5.168815,0.000000
+
 visual                  = weapons\svu\wpn_svu_hud.ogf
 
-anim_holster			= holster
-anim_idle				= idle
-anim_idle_aim			= idle
-anim_reload				= reload
-anim_draw				= draw
-anim_holster			= holster
-anim_shoot				= shoot
+anim_idle		= idle
+anim_idle_aim	        = idle_aim
+anim_reload		= reload
+anm_reload_jammed       = reload
+anim_draw		= draw
+anim_holster	        = holster
+anim_shoot		= shoot
+anim_idle_sprint	= idle_sprint
 
 ;смещения HUD для режима приближения
-zoom_offset				= -0.070000,0.000000,0.000000
-zoom_rotate_x			= 0.020000
-zoom_rotate_y			= -0.040000
+zoom_offset			= -0.170500,0.110000,0.029000
+zoom_rotate_x		= 0.102500
+zoom_rotate_y		= 0.085000
 
+;время поворота HUD (сек)
+zoom_rotate_time		= 0.4
+rotate_time			= 0.4
 
+zoom_hide_crosshair	= true						;to hide crosshair in zoom 
