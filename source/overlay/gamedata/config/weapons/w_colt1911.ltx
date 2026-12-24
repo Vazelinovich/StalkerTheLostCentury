@@ -1,248 +1,194 @@
-;--------------------------------------
-; пистолет Colt Government / M1911
-;--------------------------------------
 [wpn_colt1911]:identity_immunities
-GroupControlSection		= spawn_group
-discovery_dependency		= 
-$spawn				= "weapons\colt1911"				; option for Level Editor
-$npc				= on						; option for Level Editor
-$prefetch			= 8
-scheduled			= off						; option for ALife Simulator
-cform				= skeleton
-class				= WP_PM
-min_radius			= 0
-max_radius			= 30
-description			= enc_weapons1_wpn-colt1911
+GroupControlSection			= spawn_group
+discovery_dependency 		= 
+$spawn                   	= "weapons\colt1911"					; option for Level Editor
+$npc			 			= on				; option for Level Editor
+$prefetch 					= 8
+scheduled            		= off              ; option for ALife Simulator
+cform                    	= skeleton
+class                    	= WP_PM
+min_radius               	= 5
+max_radius               	= 30
+description					= enc_weapons1_wpn-colt1911
 
-ef_weapon_type			= 5
+ef_weapon_type				= 5
+
 ;-----------------------------------------------------------------------------------
-holder_range_modifier		= 0.7
-holder_fov_modifier		= 1.5
+holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range 
+holder_fov_modifier		= 1.0              ; во сколько раз увеличивается eye_fov
 ;-----------------------------------------------------------------------------------
-cost			= 1900
 
-ammo_elapsed		= 7
-ammo_mag_size		= 7
-ammo_class		= ammo_11.43x23_fmj, ammo_11.43x23_hydro
+cost					 	= 1100
 
-inv_name		= wpn-colt1911
-inv_name_short		= wpn-colt1911
-inv_weight		= 1.08
+ammo_limit		 			= 120
+ammo_current		 		= 90
+ammo_elapsed		 		= 12
 
-inv_grid_width     = 2
-inv_grid_height    = 1
-inv_grid_x         = 18
-inv_grid_y         = 20
+ammo_mag_size		 		= 7
+ammo_class		 			= ammo_11.43x23_fmj, ammo_11.43x23_hydro
 
-kill_msg_x		= 161
-kill_msg_y		= 153
+
+hand_dependence		 		= 1
+single_handed				= 1
+
+slot 				 		= 1		; // primary
+animation_slot		 		= 1		; type of the animation that will be used
+
+inv_name					= wpn-colt1911
+inv_name_short				= wpn-colt1911
+inv_weight					= 1.1
+
+inv_grid_width				= 2
+inv_grid_height				= 1
+inv_grid_x					= 19
+inv_grid_y					= 4
+
+kill_msg_x			= 161
+kill_msg_y			= 153
 kill_msg_width		= 37
 kill_msg_height		= 24
 
-hand_dependence		= 1
-single_handed		= 1
-
-slot			= 1	; // primary
-animation_slot		= 1	; type of the animation that will be used
-
 ;-----------------------------------------------------------------------------------
 ;базовая дисперсия
-fire_dispersion_base			= 0.11		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+fire_dispersion_base		= 0.11	;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
 
-cam_relax_speed				= 8		;3.0	;скорость возврата в исходное положение
-cam_relax_speed_ai			= 120.75
-cam_dispersion				= 0.45		;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc			= 0.04		;увеличениe cam_dispersion с каждым выстрелом
-cam_dispertion_frac			= 1.0		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
-cam_max_angle				= 20.0		;максимальный угол отдачи
-cam_max_angle_horz			= 10.0		;(degree) maximum shot horizontal degree 
-cam_step_angle_horz			= 0.6		;(degree) size of step camera moved in horizontal position while shooting
-fire_dispersion_condition_factor	= 1.5		;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability			= 0.001		;вероятность осечки при максимальном износе 
+;отдача
+cam_relax_speed         	= 8;3.0	;скорость возврата в исходное положение
+cam_dispersion          	= 0.45	;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc		= 0.04	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispertion_frac		= 1.0	;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
+cam_max_angle			= 20.0	;максимальный угол отдачи
+cam_max_angle_horz		= 10.0	;(degree) maximum shot horizontal degree 
+cam_step_angle_horz		= 0.6	;(degree) size of step camera moved in horizontal position while shooting
+
+fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability 		= 0.003	;вероятность осечки при максимальном износе 
 misfire_condition_k			= 0.05
-condition_shot_dec			= 0.0009 	;увеличение износа при каждом выстреле
+condition_shot_dec			= 0.0002 ;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
 
-direction			= 0, 0, 1
+direction                	= 0, 0, 1
+fire_point			= 0.000000,0.130000,0.185000
 
-fire_point			= 0.000, 0.130, 0.185
+flame_particles		   		= weapons\generic_weapon03
+smoke_particles		   		= weapons\generic_shoot_00
+rpm_empty_click 	 		= 200
 
-flame_particles		   	= amik\weapons\flame_particles\pistol\p_flame_particles_2
-smoke_particles			= amik\weapons\smoke_particles\p_smoke_particles_02
-rpm_empty_click 		= 200
-
-shell_point			= 0.000, 0.127, 0.050
-shell_dir			= 0.0, 0.0, 0.4
-shell_particles			= weapons\45acp
+shell_point		 			= 0.0, 0.127, 0.05
+shell_dir		 			= 0.0, 0.0, 0.4
+shell_particles	 			= weapons\generic_shells
 
 PDM_disp_base 			= 1.0
-PDM_disp_vel_factor		= 0.9
-PDM_disp_accel_factor		= 0.9
-PDM_crouch			= 1.0
-PDM_crouch_no_acc		= 1.0
+PDM_disp_vel_factor 		= 0.9
+PDM_disp_accel_factor 		= 0.9
+PDM_crouch	 		= 1.0
+PDM_crouch_no_acc 		= 1.0
 
 ; ttc
-hit_power			= 0.35, 0.39, 0.42, 0.45 
-hit_impulse			= 16
-hit_type			= fire_wound
-fire_distance			= 100
-bullet_speed			= 262			;начальная скорость пули
-rpm				= 150			; ?
+hit_power           = 0.35, 0.39, 0.42, 0.45
+hit_impulse		 	= 105
+hit_type 			= fire_wound
+
+fire_distance       = 50 ;1000
+bullet_speed		= 285	;начальная скорость пули
+rpm                 = 300
 ; end ttc
 
-use_aim_bullet			= true			;Поддерживается ли первая суппер пуля
-time_to_aim			= 1.0	
+use_aim_bullet				= true		;Поддерживается ли первая суппер пуля
+time_to_aim					= 1.0	
 
-silencer_hit_power		= 0.78
-silencer_hit_impulse		= 14
-silencer_fire_distance		= 50
-silencer_bullet_speed		= 250
+silencer_hit_power       	= 0.40
+silencer_hit_impulse	 	= 85
+silencer_fire_distance   	= 100
+silencer_bullet_speed	 	= 280
 
-hud				= wpn_colt1911_hud
-normal				= 0, 1, 0
-position			= -0.021, -0.092, 0.000
-orientation			= 0, 0, 0
+hud                      	= wpn_colt1911_hud
+normal                   	= 0, 1, 0
+position                 	= -0.021, -0.092, 0.0
+orientation              	= 0, 0, 0
 
 ;--STRAP PARAMETERS-----------------------------------------------------------------
-startup_ammo			= 90
+;strap_position         		= -0.1,-0.45,0.2			; position (offset) and orientation of the weapon when it is strapped
+;strap_orientation      		= 1.57,0,0						; (3rd person view)
+;strap_bone0					= bip01_spine2
+;strap_bone1					= bip01_spine1
 
-visual				= weapons\colt1911\wpn_colt1911.ogf
+startup_ammo             	= 90
+visual                   	= weapons\colt1911\wpn_colt1911.ogf
 
-light_color			= 0.6, 0.5, 0.3
-light_range			= 3.0
-light_var_color			= 0.05
-light_var_range			= 0.5
-light_time 			= 0.2
+light_color		 			= 0.6,0.5,0.3
+light_range		 			= 3.0
+light_var_color		 		= 0.05
+light_var_range		 		= 0.5
+light_time 		 			= 0.2
+
+ph_mass			 			= 1
+;cost			 			= 350
 
 ;addons
-scope_status			= 0
-silencer_status			= 2
+scope_status				= 0
+silencer_status				= 0;2
 grenade_launcher_status		= 0
 
-zoom_enabled			= true
-scope_zoom_factor		= 85
+zoom_enabled				= true
+scope_zoom_factor	    	= 55
 
-silencer_name  			= wpn_addon_silencer	; section name for the attachable silencer
-silencer_x 			= 68			; offset in inventory icon
-silencer_y 			= -12
+;звуки
+snd_draw					= weapons\fort_draw
+snd_holster					= weapons\generic_holster
+snd_shoot					= weapons\t_colt1911_shot         ;pm_shoot ;fort_shoot
+snd_empty					= weapons\pistol_empty
+snd_reload					= weapons\pm_reload, 0.8
+snd_close					= weapons\generic_close
 
-;------------------------------ O.G.S.E. sound remake ------------------------
-snd_draw		= weapons\colt1911\colt_draw
-snd_holster		= weapons\colt1911\colt_holster
-snd_shoot		= weapons\colt1911\colt_shoot
-snd_shoot1		= weapons\colt1911\colt_shoot1
-snd_shoot2		= weapons\colt1911\colt_shoot2
-snd_shoot3		= weapons\colt1911\colt_shoot3
-snd_empty		= weapons\colt1911\colt_empty
-snd_reload		= weapons\colt1911\colt_reload, 0.8
-snd_close		= weapons\colt1911\colt_close
-snd_silncer_shot	= weapons\colt1911\colt_shot_sil, 0.6
-;-----------------------------------------------------------------------------
-silencer_smoke_particles	= weapons\generic_shoot_00
 
-silencer_light_color		= 0.6, 0.5, 0.3
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; silencer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+silencer_name  				= wpn_addon_silencer		; section name for the attachable silencer
+silencer_x 					= 62						; offset in inventory icon
+silencer_y 					= -15					
+
+;params when silencer is attached 
+;similar to corresponding params without prefix silencer_
+
+;silencer_flame_particles 	= weapons\generic_weapon01
+silencer_smoke_particles 	= weapons\generic_shoot_00
+snd_silncer_shot			= weapons\pb_shoot
+silencer_light_color		= 0.6,0.5,0.3
 silencer_light_range		= 0.01
 silencer_light_var_color	= 0.05
 silencer_light_var_range	= 0.5
 silencer_light_time 		= 0.2
-;-----------------------------------------------------------------------------
-;-- HUD DESCRIPTION
-;-----------------------------------------------------------------------------
+
+
 [wpn_colt1911_hud]
 
-shell_point			= 0.005000,0.040000,-0.210000
+shell_point			= 0.005000,0.060000,-0.420000
+fire_point			= 0.005000,0.060000,-0.335000
 
-fire_point			= 0.000000,0.045000,-0.095000
 fire_bone                	= wpn_body
+orientation              	= 0,0,0
+position                 	= 0,0,0
+visual                   	= weapons\colt1911\wpn_colt1911_hud.ogf
 
-position			= 0.150000,-0.230000,0.040000
-orientation			= 11.499995,8.499996,0.000000
-visual				= weapons\colt1911\wpn_colt1911_hud.ogf
-
-anim_holster			= colt_holster
-anim_close			= colt_aim_empty
-anim_idle			= colt_idle
-anim_empty			= colt_idle_empty
-anim_reload			= colt_reload
-anim_reload_empty		= colt_reload_empty
-anim_draw			= colt_draw
-anim_draw_empty			= colt_draw_empty
-anim_shoot			= colt_shoot
-anim_shot_last			= colt_shoot_last
-
-anim_idle_aim			= colt_aim
-anim_idle_sprint		= colt_sprint
+anim_holster				= holster
+anim_idle					= idle
+anim_empty					= empty
+anim_reload					= reload_full
+anim_reload_empty			= reload
+anim_draw					= draw
+anim_draw_empty				= draw_empty
+anim_shoot					= shoot
+anim_shot_last				= shoot_last
+anim_close					= holster	;draw
+anim_idle_aim				= idle_aim
+anim_idle_sprint			= idle_sprint
 
 ;смещения HUD для режима приближения
-zoom_offset			= -0.255600,0.123000,-0.084100
-zoom_rotate_x		= 0.139000
-zoom_rotate_y		= 0.199500
+zoom_offset			= -0.176600,0.067000,-0.244100
+zoom_rotate_x		= -0.008400
+zoom_rotate_y		= -0.000500
 
-zoom_hide_crosshair	= true		;to hide crosshair in zoom
-
-[wpn_colt_m1]:wpn_colt1911	;Модифицированный кольт
-$spawn             		= "weapons\uniq\wpn_colt_m1"	
-
-cost				= 2250
-description			= enc_weapons1_wpn-colt_m1
-inv_name			= wpn-colt_m1
-inv_name_short			= wpn-colt_m1
-
-silencer_status			= 1
-condition_shot_dec 		= 0.00033
-
-inv_grid_width     = 3
-inv_grid_height    = 1
-inv_grid_x         = 0
-inv_grid_y         = 36
-
-smoke_particles 	= weapons\generic_shoot_00
-flame_particles		= 
-
-light_disabled		= true
-visual			= weapons\colt1911\wpn_colt1911_m1.ogf
-;------------------------------ O.G.S.E. sound remake ------------------------
-snd_draw		= weapons\m1911\m1911_draw
-snd_holster		= weapons\m1911\m1911_holster
-snd_shoot		= weapons\m1911\m1911_shot_sil, 0.6
-snd_shoot1		= weapons\m1911\m1911_shot_sil, 0.6
-snd_shoot2		= weapons\m1911\m1911_shot_sil, 0.6
-snd_shoot3		= weapons\m1911\m1911_shot_sil, 0.6
-snd_empty		= weapons\m1911\m1911_empty
-snd_reload		= weapons\m1911\m1911_reload, 0.8
-snd_close		= weapons\m1911\m1911_close
-snd_silncer_shot	= weapons\m1911\m1911_shot_sil, 0.6
-;-----------------------------------------------------------------------------
-
-hud				= wpn_colt_m1_hud
-
-
-[wpn_colt_m1_hud]:wpn_colt1911_hud
-shell_point			= 0.045000,0.050000,-0.520000
-
-fire_point			= 0.001000,0.059000,-0.070000
-fire_bone                	= wpn_body
-
-orientation                     = 8,5.849999,-0.350002
-position                        = 0.14,-0.075,0.05
-visual				= weapons\colt1911\wpn_colt1911_m1_hud.ogf
-
-anim_holster			= m1911_holster
-anim_close			= m1911_idle_aim_empty
-anim_idle			= m1911_idle
-anim_empty			= m1911_idle_empty
-anim_reload			= m1911_reload
-anim_reload_empty		= m1911_reload_empty
-anim_draw			= m1911_draw
-anim_draw_empty			= m1911_draw_empty
-anim_shoot			= m1911_shoot
-anim_shot_last			= m1911_shoot_last
-anim_idle_aim			= m1911_idle_aim
-anim_idle_sprint		= m1911_idle_sprint
-
-;смещения HUD для режима приближения
-zoom_offset		= -0.206400,0.093000,-0.164800
-zoom_rotate_x		= 0.100000
-zoom_rotate_y		= 0.138800
-
-zoom_hide_crosshair	= true		;to hide crosshair in zoom
+zoom_hide_crosshair	= true						;to hide crosshair in zoom 

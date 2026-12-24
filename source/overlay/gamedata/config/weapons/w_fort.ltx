@@ -1,280 +1,192 @@
-; Пистолет Форт-12 			(Форт-12/Форт-14)
-;-(правлено SR)-------------------------------------
-; калибр 				9x18 мм
-; длина ствола 				95 мм / 135 мм
-; магазин				12 / 14
-; вес без магазина			0.830 / 0.920
-; эффективная дальность стрельбы	25 м / 30 м
-; прицельная дальность			---
-; дульная скорость пули			320 м/с / 335 м/с
-; темп стрельбы				40 в/с / 50 в/с
-;---------------------------------------------------
 [wpn_fort]:identity_immunities
-GroupControlSection		= spawn_group
+GroupControlSection			= spawn_group
 discovery_dependency 		= 
-$spawn 				= "weapons\fort"	; option for Level Editor
-$npc				= on			; option for Level Editor
-$prefetch 			= 8
-scheduled 			= off 			; option for ALife Simulator
-cform 				= skeleton
-class 				= WP_PM
-min_radius 			= 1
-max_radius 			= 10
-description			= enc_weapons1_wpn-fort
+$spawn                   	= "weapons\fort"					; option for Level Editor
+$npc			 			= on				; option for Level Editor
+$prefetch 					= 8
+scheduled            		= off              ; option for ALife Simulator
+cform                    	= skeleton
+class                    	= WP_PM
+min_radius               	= 5
+max_radius               	= 30
+description					= enc_weapons1_wpn-fort
 
-ef_main_weapon_type		= 0
-ef_weapon_type			= 5
+ef_weapon_type				= 5
 
 ;-----------------------------------------------------------------------------------
-holder_range_modifier		= 1.0 			; во сколько раз увеличивается eye_range 
-holder_fov_modifier		= 1.5 			; во сколько раз увеличивается eye_fov
+holder_range_modifier	= 1.0               ; во сколько раз увеличивается eye_range 
+holder_fov_modifier		= 1.0            ; во сколько раз увеличивается eye_fov
 ;-----------------------------------------------------------------------------------
 
-cost				= 900
-                	
-ammo_limit			= 120
-ammo_current			= 120
-ammo_elapsed			= 12
-ammo_mag_size			= 12
+cost					 	= 350
 
-ammo_class			= ammo_9x18_pmm, ammo_9x18_fmj
+ammo_limit		 			= 120
+ammo_current		 		= 90
+ammo_elapsed		 		= 12
 
-hand_dependence			= 1
-single_handed			= 1
+ammo_mag_size		 		= 12
+ammo_class		 			= ammo_9x18_fmj, ammo_9x18_pmm
 
-slot 				= 1			; primary
-animation_slot			= 1			; type of the animation that will be used
 
-inv_name			= wpn-fort
-inv_name_short			= wpn-fort
-inv_weight			= 0.830
+hand_dependence		 		= 1
+single_handed				= 1
 
-inv_grid_width			= 1
-inv_grid_height			= 1
-inv_grid_x			= 10
-inv_grid_y			= 8
+slot 				 		= 1		; // primary
+animation_slot		 		= 1		; type of the animation that will be used
 
-;спавнить автоматически боеприпасы при подъеме оружия
-;auto_spawn_ammo		= false
+
+inv_name					= wpn-fort
+inv_name_short				= wpn-fort
+inv_weight					= 0.83
+
+inv_grid_width				= 1
+inv_grid_height				= 1
+inv_grid_x					= 10
+inv_grid_y					= 8
+
+kill_msg_x			= 104
+kill_msg_y			= 178
+kill_msg_width		= 28
+kill_msg_height		= 21
 
 ;-----------------------------------------------------------------------------------
 ;базовая дисперсия
-dispersion_start		= 0
-fire_dispersion_base		= 0.185 		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-control_inertion_factor		= 1.19f
+fire_dispersion_base		= 0.185  ;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
 
 ;отдача
-cam_relax_speed 		= 8.83		;скорость возврата в исходное положение
-cam_dispersion 			= 0.13		;увеличения угла (в градусах) с каждым выстрелом
-cam_dispersion_inc		= 0.02		; увеличениe cam_dispersion с каждым выстрелом
-cam_dispertion_frac		= 1.0		;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
-cam_max_angle			= 20.0		;максимальный угол отдачи
-cam_max_angle_horz		= 10.0		;(degree) maximum shot horizontal degree 
-cam_step_angle_horz		= 0.7		;(degree) size of step camera moved in horizontal position while shooting
+cam_relax_speed         	= 10;	;скорость возврата в исходное положение
+cam_dispersion          	= 0.13	;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion_inc		= 0.02	;увеличениe cam_dispersion с каждым выстрелом
+cam_dispertion_frac		= 1.0	;ствол будет подыматься на cam_dispersion*cam_dispertion_frac +- cam_dispersion*(1-cam_dispertion_frac)
+cam_max_angle			= 20.0	;максимальный угол отдачи
+cam_max_angle_horz		= 10.0	;(degree) maximum shot horizontal degree 
+cam_step_angle_horz		= 0.7	;(degree) size of step camera moved in horizontal position while shooting
 
-fire_dispersion_condition_factor= 2.5		;увеличение дисперсии в процентах при максимальном износе 
-misfire_probability 		= 0.003		;вероятность осечки при максимальном износе
-misfire_condition_k		= 0.05 
-condition_shot_dec 		= 0.00125 	;увеличение износа при каждом выстреле
+fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
+misfire_probability 		= 0.003	;вероятность осечки при максимальном износе
+misfire_condition_k			= 0.05 
+condition_shot_dec 			= 0.0003 ;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
 
-direction           	    = 0, 0, 1
-fire_point               	= 0.0,0.211,0.12
+direction                	= 0, 0, 1
+fire_point               	= 0.0, 0.148, 0.157
 
-flame_particles		 	= amik\weapons\flame_particles\pistol\p_flame_particles_0
-smoke_particles		 	= amik\weapons\smoke_particles\p_smoke_particles_00
+flame_particles		   		= weapons\generic_weapon03
+smoke_particles		   		= weapons\generic_shoot_00
+rpm_empty_click 	 		= 200
 
-shell_point		 			= 0.0,0.215,0.038
-shell_dir		 	= 0.0, 0.0, 0.4
-shell_particles	 		= amik\weapons\9x18\9x18_r_00
+shell_point		 			= 0.05, 0.148, 0.053
+shell_dir		 			= 0.0, 0.0, 0.4
+shell_particles	 			= weapons\generic_shells
 
 PDM_disp_base 			= 1.0
-PDM_disp_vel_factor 		= 1.4
-PDM_disp_accel_factor 		= 1.6
-PDM_crouch	 		= 0.8
-PDM_crouch_no_acc 		= 0.6
+PDM_disp_vel_factor 		= 0.6
+PDM_disp_accel_factor 		= 0.6
+PDM_crouch	 		= 1.0
+PDM_crouch_no_acc 		= 1.0
 
 ; ttc
-hit_power			= 0.31, 0.35, 0.38, 0.41 
-hit_impulse		 	= 52
+hit_power           = 0.31, 0.35, 0.38, 0.41
+hit_impulse		 	= 110
 hit_type 			= fire_wound
 
-fire_distance 			= 25
-bullet_speed			= 320		;начальная скорость пули
-rpm 				= 280
-rpm_empty_click 	 	= 140
+fire_distance       = 50 ;1000
+bullet_speed		= 300	;начальная скорость пули
+rpm                 = 300
 ; end ttc
 
-use_aim_bullet			= true		;Поддерживается ли первая суппер пуля
-time_to_aim			= 1.0	
+use_aim_bullet				= true		;Поддерживается ли первая суппер пуля
+time_to_aim					= 1.0	
 
-weapon_min_queue_size_far = 4 
-weapon_max_queue_size_far = 6 
-weapon_min_queue_interval_far = 20
-weapon_max_queue_interval_far = 25
-weapon_min_queue_size_medium = 8 
-weapon_max_queue_size_medium = 10 
-weapon_min_queue_interval_medium = 10
-weapon_max_queue_interval_medium = 26 
-weapon_min_queue_size_close = 12
-weapon_max_queue_size_close = 12
-weapon_min_queue_interval_close = 1
-weapon_max_queue_interval_close = 10
+silencer_hit_power       	= 0.32
+silencer_hit_impulse	 	= 90
+silencer_fire_distance   	= 100
+silencer_bullet_speed	 	= 220
 
-hud 				= wpn_fort_hud
-normal 				= 0, 1, 0
-position                	= -0.021, -0.1, 0.0
-orientation             	= 0, 0, 0
+hud                      	= wpn_fort_hud
+normal                   	= 0, 1, 0
+position                 	= -0.021, -0.10, 0.0
+orientation              	= 0, 0, 0
 
 ;--STRAP PARAMETERS-----------------------------------------------------------------
-;strap_position 		= -0.1,-0.45,0.2	; position (offset) and orientation of the weapon when it is strapped
-;strap_orientation 		= 1.57,0,0		; (3rd person view)
-;strap_bone0			= bip01_spine2
-;strap_bone1			= bip01_spine1
+;strap_position         		= -0.1,-0.45,0.2			; position (offset) and orientation of the weapon when it is strapped
+;strap_orientation      		= 1.57,0,0						; (3rd person view)
+;strap_bone0					= bip01_spine2
+;strap_bone1					= bip01_spine1
 
-visual 				= weapons\fort\wpn_fort.ogf
+startup_ammo             	= 90
+visual                   	= weapons\fort\wpn_fort.ogf
 
-light_color		 	= 0.6,0.5,0.3
-light_range		 	= 3.0
-light_var_color		 	= 0.05
-light_var_range		 	= 0.5
-light_time 		 	= 0.2
+light_color		 			= 0.6,0.5,0.3
+light_range		 			= 3.0
+light_var_color		 		= 0.05
+light_var_range		 		= 0.5
+light_time 		 			= 0.2
 
-ph_mass			 	= 1
+ph_mass			 			= 1
+;cost			 			= 350
 
 ;addons
-scope_status			= 0
-silencer_status			= 2
+scope_status				= 0
+silencer_status				= 2
 grenade_launcher_status		= 0
 
-zoom_enabled			= true
-scope_zoom_factor	 	= 63.3
+zoom_enabled				= true
+scope_zoom_factor	    	= 55
 
-silencer_name 		= wpn_addon_silencer
-silencer_x              = 45
-silencer_y              = -15					
+;звуки
+snd_draw					= weapons\fort_draw
+snd_holster					= weapons\generic_holster
+snd_shoot					= weapons\t_fort_shot         ;usp_shoot
+snd_empty					= weapons\pistol_empty
+snd_reload					= weapons\pm_reload, 0.8
+snd_close					= weapons\generic_close
 
-;sounds (name of the sound, volume (0.0 - 1.0), delay (sec))
-snd_draw		= weapons\fort\fort_draw
-snd_holster		= weapons\pistol_holster
-snd_shoot		= weapons\fort\fort_shoot         
-snd_empty		= weapons\fort\fort_empty
-snd_reload		= weapons\fort\fort_reload
-snd_close		= weapons\fort\fort_close
-snd_silncer_shot	= weapons\fort\fort_shot_sil
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; silencer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-silencer_smoke_particles 	= amik\weapons\smoke_particles\silencer_smoke_particles_02
+silencer_name  				= wpn_addon_silencer		; section name for the attachable silencer
+silencer_x 					= 38						; offset in inventory icon
+silencer_y 					= -17					
 
-silencer_hit_power		= 0.669, 0.669, 0.669, 0.669
-silencer_hit_impulse	 	= 64
-silencer_fire_distance 		= 23
-silencer_bullet_speed	 	= 290
+;params when silencer is attached 
+;similar to corresponding params without prefix silencer_
 
+;silencer_flame_particles 	= weapons\generic_weapon01
+silencer_smoke_particles 	= weapons\generic_shoot_00
+snd_silncer_shot			= weapons\w_ak74_shot1 
 silencer_light_color		= 0.6,0.5,0.3
 silencer_light_range		= 0.01
 silencer_light_var_color	= 0.05
 silencer_light_var_range	= 0.5
 silencer_light_time 		= 0.2
 
-;-----------------------------------------------------------------------------
-;-- HUD DESCRIPTION
-;-----------------------------------------------------------------------------
 [wpn_fort_hud]
-allow_inertion			= true
 
-shell_point			= -0.015,0.04,-0.24
-fire_point			= -0.0,0.045,-0.165
+shell_point			= -0.320000,-0.010000,0.040000
+fire_point			= -0.340000,0.000000,0.040000
 	
 fire_bone                	= wpn_body
-
-orientation			= 11.499999,8.499999,0.0
-position			= 0.145,-0.22,0.07
+orientation              	= -0.05,-0.27,0.25
+position                 	= 0,0,0
 visual                   	= weapons\fort\wpn_fort_hud.ogf
 
-anim_holster			= fort_holster
-anim_idle			= fort_idle
-anim_empty			= fort_idle_empty
-anim_reload			= fort_reload
-anim_reload_empty		= fort_reload_empty
-anim_draw			= fort_draw
-anim_draw_empty			= fort_draw_empty
-anim_shoot			= fort_shoot
-anim_shot_last			= fort_shoot_last
-anim_close			= fort_aim_empty
-anim_idle_aim			= fort_aim
-anim_idle_sprint		= fort_sprint
-
-zoom_offset		= -0.257,0.1307,-0.0615
-zoom_rotate_x		= 0.1537
-zoom_rotate_y		= 0.1995
-;-----------------------------------------------------------------------------
-;прячем перекрестие прицела в зуме
-zoom_hide_crosshair		= true
-
-;время поворота HUD (сек)
-zoom_rotate_time		= 0.1
-rotate_time			= 0.1
-
-
-;-----------------------------------------------------------------------------
-;-- УНИК Форт-14
-;-----------------------------------------------------------------------------
-[wpn_fort_m1]:wpn_fort
-$spawn              			= "weapons\uniq\wpn_fort_m1"
-
-inv_name				= wpn-fort_m
-inv_name_short				= wpn-fort_m
-description				= enc_weapons1_wpn-fort_m1
-
-inv_weight			= 0.92
-ammo_mag_size		 	= 14
-condition_shot_dec 		= 0.0001
-
-inv_grid_width     = 2
-inv_grid_height    = 1
-inv_grid_x         = 9
-inv_grid_y         = 30
-
-hit_power		= 0.78
-fire_distance 		= 30
-bullet_speed		= 335
-rpm 			= 350
-
-hud 			= wpn_fort_m1_hud
-visual 			= weapons\fort\wpn_fort_m1.ogf
-
-snd_draw		= weapons\fort14\fort14_draw
-snd_shoot		= weapons\fort14\fort14_shoot         
-snd_empty		= weapons\fort14\fort14_empty
-snd_reload		= weapons\fort14\fort14_reload
-snd_close		= weapons\fort14\fort14_close
-snd_silncer_shot	= weapons\fort14\fort14_shot_sil
-
-[wpn_fort_m1_hud]:wpn_fort_hud
-
-shell_point			= 0.005,0.04,-0.18
-fire_point			= 0.0,0.035,-0.069
-	
-fire_bone                	= wpn_body
-
-orientation			= 10.358633,8.433228,0.0
-position			= 0.125,-0.235,-0.0099
-visual                   	= weapons\fort\wpn_fort_m1_hud.ogf
-
-anim_holster			= lancew_fort12_holster
-anim_idle			= lancew_fort12_idle
-anim_empty			= lancew_fort12_idle_empty
-anim_reload			= lancew_fort12_reload
-anim_reload_empty		= lancew_fort12_reload_full
-anim_draw			= lancew_fort12_draw
-anim_draw_empty			= lancew_fort12_draw_empty
-anim_shoot			= lancew_fort12_shoot
-anim_shot_last			= lancew_fort12_shoot_last
-anim_close			= lancew_fort12_idle_aim_empty
-anim_idle_aim			= lancew_fort12_idle_aim
-anim_idle_sprint		= lancew_fort12_sprint
+anim_holster				= holster
+anim_idle					= idle
+anim_empty					= empty
+anim_reload					= reload_full
+anim_reload_empty			= reload
+anim_draw					= draw
+anim_draw_empty				= draw_empty
+anim_shoot					= shoot1
+anim_shot_last				= shoot_last
+anim_close					= holster	;close
+anim_idle_aim				= idle_aim
+anim_idle_sprint			= idle_sprint
 
 ;смещения HUD для режима приближения
-zoom_offset		= -0.244,0.1227,-0.0415
-zoom_rotate_x		= 0.1357
-zoom_rotate_y		= 0.1925
+zoom_offset			= -0.144700,0.086100,-0.156500
+zoom_rotate_x		= 0.005100
+zoom_rotate_y		= -0.001500
+

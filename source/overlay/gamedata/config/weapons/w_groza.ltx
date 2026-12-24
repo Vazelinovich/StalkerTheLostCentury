@@ -1,34 +1,34 @@
 [wpn_groza]:identity_immunities
 GroupControlSection	= spawn_group
-discovery_dependency 	= 
-$spawn                  = "weapons\groza"		; option for Level Editor
-$npc			= on				; option for Level Editor
-$prefetch 		= 16
-scheduled		= off             		 ; option for ALife Simulator
+discovery_dependency = 
+$spawn                   = "weapons\groza"					; option for Level Editor
+$npc					= on				; option for Level Editor
+$prefetch 				= 16
+scheduled				= off              ; option for ALife Simulator
 cform                   = skeleton
 class                   = WP_GROZA
 min_radius              = 30
 max_radius              = 100
-description		= enc_weapons1_wpn-groza
+description				= enc_weapons1_wpn-groza
 
-ef_main_weapon_type	= 2
-ef_weapon_type		= 6
+ef_main_weapon_type		= 2
+ef_weapon_type			= 6
 
 ;-----------------------------------------------------------------------------------
 holder_range_modifier	= 1.0		       ; во сколько раз увеличивается eye_range 
 holder_fov_modifier		= 0.7              ; во сколько раз увеличивается eye_fov
 ;-----------------------------------------------------------------------------------
 
-cost				= 19000
+cost					= 10000
 weapon_class			= assault_rifle
 
-ammo_limit			= 210
+ammo_limit				= 210
 ammo_current			= 180
 ammo_elapsed			= 20
 
 ammo_mag_size		 	= 20
-ammo_class		 	= ammo_9x39_pab9, ammo_9x39_sp5, ammo_9x39_ap
-fire_modes			= 1, -1
+ammo_class		 		= ammo_9x39_pab9, ammo_9x39_sp5, ammo_9x39_ap
+fire_modes				= 1, -1
 launch_speed			= 0
 
 grenade_class			= ammo_vog-25, ammo_vog-25p
@@ -36,20 +36,20 @@ grenade_class			= ammo_vog-25, ammo_vog-25p
 hand_dependence		 	= 1
 single_handed			= 0
 
-slot 				= 2		; // secondary
+slot 					= 2		; // secondary
 animation_slot			= 8		; type of the animation that will be used
 
 inv_name	         	= wpn-groza
 inv_name_short		 	= wpn-groza
-inv_weight		 	= 3.2
+inv_weight		 		= 3.2
 
-inv_grid_width     = 4
-inv_grid_height    = 2
-inv_grid_x         = 0
-inv_grid_y         = 14
+inv_grid_width			= 4
+inv_grid_height			= 2
+inv_grid_x				= 0
+inv_grid_y				= 14
 
-kill_msg_x		= 67
-kill_msg_y		= 123
+kill_msg_x			= 67
+kill_msg_y			= 123
 kill_msg_width		= 64
 kill_msg_height		= 30
 
@@ -70,21 +70,21 @@ cam_step_angle_horz		= 0.85	;(degree) size of step camera moved in horizontal po
 fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
 misfire_probability 		= 0.003	;вероятность осечки при максимальном износе 
 misfire_condition_k			= 0.05
-condition_shot_dec 			= 0.000005 ;увеличение износа при каждом выстреле
+condition_shot_dec 			= 0.0001 ;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
 
 direction               = 0, 0, 1
 
 fire_point              = 0.0, 0.194, 0.274
 
-flame_particles		= amik\weapons\flame_particles\flame_particles_04
-smoke_particles		= amik\weapons\smoke_particles\smoke_particles_02
-grenade_flame_particles = amik\weapons\grenade_flame_particles\grenade_flame_particles_00
+flame_particles		    = weapons\generic_weapon05
+smoke_particles			= weapons\generic_shoot_00
+grenade_flame_particles = weapons\generic_weapon01
 
 
-shell_point			= 0.0, 0.194, 0.04
-shell_dir			= 0.0, 0.0, 0.4
-shell_particles			= amik\weapons\9x39\9x39_shells_r_01
+shell_point				= 0.0, 0.194, 0.04
+shell_dir				= 0.0, 0.0, 0.4
+shell_particles			= weapons\generic_shells
 rpm_empty_click 		= 200
 
 PDM_disp_base 			= 1.0
@@ -94,93 +94,84 @@ PDM_crouch	 		= 1.0
 PDM_crouch_no_acc 		= 1.0
 
 ; ttc
-hit_power                       = 0.58, 0.62, 0.65, 0.68 
-hit_impulse		 	= 68
+hit_power           = 0.58, 0.62, 0.65, 0.68
+hit_impulse		 	= 150
 hit_type 			= fire_wound
 
 fire_distance           	= 400
-bullet_speed			= 330	;начальная скорость пули
-rpm                    		= 800
+bullet_speed			= 310	;начальная скорость пули
+rpm                    		= 750
 
-use_aim_bullet			= false		;Поддерживается ли первая суппер пуля
-time_to_aim			= 1.0	
+use_aim_bullet				= true		;Поддерживается ли первая суппер пуля
+time_to_aim					= 1.0	
 
 grenade_vel			= 76
 ; end ttc
-
-weapon_min_queue_size_far = 2 
-weapon_max_queue_size_far = 5 
-weapon_min_queue_interval_far = 450
-weapon_max_queue_interval_far = 650
-weapon_min_queue_size_medium = 8
-weapon_max_queue_size_medium = 13 
-weapon_min_queue_interval_medium = 200
-weapon_max_queue_interval_medium = 600
-weapon_min_queue_size_close = 15
-weapon_max_queue_size_close = 20
-weapon_min_queue_interval_close = 10
-weapon_max_queue_interval_close = 200
 
 silencer_hit_power       	= 0.58
 silencer_hit_impulse	 	= 120
 silencer_fire_distance   	= 250
 silencer_bullet_speed	 	= 280
 
-hud                     	= wpn_groza_hud
-normal                 		= 0, 1, 0
+hud                     = wpn_groza_hud
+normal                  = 0, 1, 0
 
 ;----------------------------------------------------------
-position                	= -0.026, -0.144, 0.0
-orientation      	   	= 0, 0, 0
+position                = -0.026, -0.144, 0.0
+orientation      	    = 0, 0, 0
 
 ;--STRAP PARAMETERS-----------------------------------------------------------------
-strap_position         		= -0.15,-0.38,0.35		; position (offset) and orientation of the weapon when it is strapped
-strap_orientation      		= -10,-5,10			; (3rd person view in degrees)
-strap_bone0			= bip01_spine2
-strap_bone1			= bip01_spine1
+strap_position         		= -0.15,-0.38,0.35			; position (offset) and orientation of the weapon when it is strapped
+strap_orientation      		= -10,-5,10					; (3rd person view in degrees)
+strap_bone0					= bip01_spine2
+strap_bone1					= bip01_spine1
 
 startup_ammo            = 90
 visual                  = weapons\groza\wpn_groza.ogf
 
-light_color		= 0.6,0.5,0.3
-light_range		= 5
-light_var_color		= 0.05
-light_var_range		= 0.5
-light_time 		= 0.2
+light_color		 		= 0.6,0.5,0.3
+light_range		 		= 5
+light_var_color		 	= 0.05
+light_var_range		 	= 0.5
+light_time 		 		= 0.2
 
-ph_mass			= 5
+ph_mass			 		= 5
+;cost			 		= 2100
 
 ;addons
-scope_status		= 0
-silencer_status		= 0
+scope_status			= 0;2
+silencer_status			= 0;2
 grenade_launcher_status	= 1
 
-zoom_enabled		= true
-scope_zoom_factor	= 63.3	
+zoom_enabled			= true
+scope_zoom_factor	    = 50	;30
 
-scope_name		= wpn_addon_scope			; section name for the attachable scope
-scope_x			= 83					; offset in inventory icon
-scope_y			= -13
-silencer_name		= wpn_addon_silencer			; section name for the attachable silencer
-silencer_x		= 180					; offset in inventory icon
-silencer_y		= 16				
+scope_name 					= wpn_addon_scope			; section name for the attachable scope
+scope_x 					= 63						; offset in inventory icon
+scope_y 					= -1
+silencer_name  				= wpn_addon_silencer		; section name for the attachable silencer
+silencer_x 					= 180						; offset in inventory icon
+silencer_y 					= 16				
 
 ;звуки
-snd_draw			= weapons\groza\groza_draw
-snd_holster			= weapons\groza\groza_holster
-snd_shoot		        = weapons\groza\groza_shoot
-snd_shoot1		        = weapons\groza\groza_shoot1
-snd_shoot2		        = weapons\groza\groza_shoot2
-snd_shoot3		        = weapons\groza\groza_shoot3
-snd_empty			= weapons\ak74\empty
-snd_reload			= weapons\groza\groza_reload
-snd_shoot_grenade		= weapons\groza\groza_grenshot
-snd_reload_grenade	        = weapons\groza\groza_grenload
-snd_switch			= weapons\groza\groza_switch
+snd_draw			= weapons\generic_draw
+snd_holster			= weapons\generic_holster
+;snd_shoot			= weapons\t_groza_shot        ;test2_shoot; was generic_shoot
+snd_shoot		    = weapons\groza_shoot
+snd_shoot1			= weapons\groza_shoot2
+snd_empty			= weapons\gen_empty, 0.5
+snd_reload			= weapons\groza_reload, 0.7, 0.45
+snd_shoot_grenade	= weapons\gen_grenshoot
+snd_reload_grenade	= weapons\gen_grenload, 1.0, 1.3
+snd_switch			= weapons\groza_switch, 1.0, 0.45
 
+;params when silencer is attached 
+;similar to corresponding params without prefix silencer_
+
+;silencer_flame_particles 	= weapons\generic_weapon01
 silencer_smoke_particles 	= weapons\generic_shoot_00
 
-snd_silncer_shot		= weapons\w_ak74_shot1 
+snd_silncer_shot			= weapons\w_ak74_shot1 
 
 silencer_light_color		= 0.6,0.5,0.3
 silencer_light_range		= 0.01
@@ -190,131 +181,55 @@ silencer_light_time 		= 0.2
 
  
 [wpn_groza_hud]
-allow_inertion		= true
+allow_inertion			= true
 
-shell_point		= 0.000000,0.000000,-0.520000
-shell_dir		= 0.0, 1.0, 0.0
+shell_point             = -0.25, 0.0, 0.05
+;shell_point		 	= -0.15, -0.03, 0.05
+shell_dir		 		= 0.0, 1.0, 0.0
 
-fire_point		= 0.000000,-0.020000,-0.260000
-fire_point2		= 0.000000,-0.090000,-0.200000
-fire_bone               = muzzle
-
-position		= -0.040000,-0.140000,0.115000
-orientation		= 3.715777,2.145189,0.000000
+fire_point			= -0.020000,0.000000,0.060000
+fire_bone               = wpn_body
+orientation             = 0, 0, 0
+position                = 0, 0, 0
 visual                  = weapons\groza\wpn_groza_hud.ogf
 
-grenade_bone    = joint12
+grenade_bone    = grenade_0
 
-anim_idle	= groza_idle
-anim_idle_aim	= groza_aim
-anim_reload	= groza_reload
-anim_draw	= groza_draw
-anim_holster	= groza_holster
-anim_shoot	= groza_shoot
+anim_idle		= idle
+anim_idle_aim	= idle
+anim_reload		= reload
+anim_draw		= draw
+anim_holster	= holster
+anim_shoot		= shoot
+anim_idle_sprint			= idle_sprint
 
-anim_idle_g		= groza_idle_g
-anim_reload_g		= groza_reload_g
-anim_shoot_g		= groza_shoot_g
-anim_switch_grenade_on	= groza_switch_on
-anim_switch_grenade_off	= groza_switch_off
-anim_draw_g		= groza_draw_g
-anim_holster_g		= groza_holster_g
+anim_idle_g				= idle_g
+anim_reload_g			= reload_g
+anim_shoot_g			= shoot_g
+anim_switch_grenade_on	= switch_g
+anim_switch_grenade_off	= switch
+anim_draw_g				= draw
+anim_holster_g			= holster
 
-anim_idle_gl		= groza_idle
-anim_reload_gl		= groza_reload
-anim_draw_gl		= groza_draw
-anim_holster_gl		= groza_holster
-anim_shoot_gl		= groza_shoot
-anim_idle_g_aim         = groza_aim_g
-anim_idle_gl_aim        = groza_aim
-anim_idle_sprint	= groza_sprint
+anim_idle_gl			= idle
+anim_reload_gl			= reload
+anim_draw_gl			= draw
+anim_holster_gl			= holster
+anim_shoot_gl			= shoot
+anim_idle_aim	        = idle_aim
+anim_idle_g_aim         = idle_g_aim
+anim_idle_gl_aim        = idle_aim
 
-
-;смещения HUD для режима приближения
-zoom_offset		= -0.117300,-0.013000,0.019000
-zoom_rotate_x		= -0.006200
-zoom_rotate_y		= 0.064100
-
-;тоже самое, но для подствольника
-grenade_zoom_offset			= -0.052500,0.009800,-0.072000
-grenade_zoom_rotate_x		= -0.028300
-grenade_zoom_rotate_y		= -0.039300
-
-zoom_hide_crosshair	= true	
-
-[wpn_groza_m1]:wpn_groza	;Гроза генерала Воронина
-
-$spawn             		= "weapons\uniq\wpn_groza_m1"
-	
-description			= enc_weapons1_wpn-groza_m1
-inv_name	        	= wpn-groza_m1
-inv_name_short			= wpn-groza_m1
-cost				= 18500
-ammo_mag_size		 	= 30
-ammo_class			= ammo_5.45x39_fmj, ammo_5.45x39_ap
-
-condition_shot_dec 		= 0.00005
-
-hit_power                       = 0.75
-hit_impulse		 	= 58
-
-fire_distance           	= 500
-bullet_speed			= 370
-rpm                    		= 850
-
-inv_grid_x         = 5
-inv_grid_y         = 30
-	
-visual                  = weapons\groza\wpn_groza_m1.ogf	
-hud                     = wpn_groza_m1_hud
-
-flame_particles		= amik\weapons\flame_particles\dtk_flame_particles_6
-smoke_particles		= amik\weapons\smoke_particles\smoke_particles_01
-grenade_flame_particles = amik\weapons\grenade_flame_particles\grenade_flame_particles_01
-
-scope_status		= 2
-
-weapon_min_queue_size_far = 5 
-weapon_max_queue_size_far = 5 
-weapon_min_queue_interval_far = 450
-weapon_max_queue_interval_far = 650
-weapon_min_queue_size_medium = 15 
-weapon_max_queue_size_medium = 15 
-weapon_min_queue_interval_medium = 200
-weapon_max_queue_interval_medium = 600
-weapon_min_queue_size_close = 25 
-weapon_max_queue_size_close = 30
-weapon_min_queue_interval_close = 10
-weapon_max_queue_interval_close = 200
-
-snd_shoot		        = weapons\groza\groza_m1_shoot
-snd_shoot1		        = weapons\groza\groza_m1_shoot1
-snd_shoot2		        = weapons\groza\groza_m1_shoot2
-snd_shoot3		        = weapons\groza\groza_m1_shoot3
-snd_reload			= weapons\groza\groza_m1_reload
-
-[wpn_groza_m1_hud]:wpn_groza_hud	
-allow_inertion		= true
-
-shell_point		= 0.000000,0.000000,-0.633000
-shell_dir		= 0.0, 1.0, 0.0
-
-fire_bone               = muzzle
-
-position		= -0.035000,-0.190000,0.195000
-orientation		= 3.715777,2.145189,0.000000
-visual                  = weapons\groza\wpn_groza_m1_hud.ogf
-
-grenade_bone    	= grenade
 
 ;смещения HUD для режима приближения
-zoom_offset		= -0.117300,-0.011000,-0.021000
-zoom_rotate_x		= 0.011800
-zoom_rotate_y		= 0.032100
+zoom_offset			= -0.169200,-0.033200,-0.045000
+zoom_rotate_x		= 0.011600
+zoom_rotate_y		= 0.036900
+
 
 ;тоже самое, но для подствольника
-grenade_zoom_offset	= -0.070600,0.019800,-0.023000
-grenade_zoom_rotate_x	= -0.004300
-grenade_zoom_rotate_y	= -0.014300
+grenade_zoom_offset			= -0.161200,-0.538399,0.000000
+grenade_zoom_rotate_x		= -0.650698
+grenade_zoom_rotate_y		= 0.035000
 
-zoom_hide_crosshair	= true	
+zoom_hide_crosshair	= true						;to hide crosshair in zoom 

@@ -1,5 +1,3 @@
-
-
 [mounted_weapon]
 GroupControlSection			= spawn_group
 class						= W_MOUNTD
@@ -10,17 +8,17 @@ visual  	                = weapons\mounted_weapons\wpn_pkm_trenoga.ogf
 ;-----------------------------------------------------------------------------------
 
 ;params of weapon recoil
-fire_dispersion_base		= 0.25 		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+fire_dispersion_base		= 0.5 		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
 
 ;отдача
 cam_relax_speed         	= 3.0		;скорость возврата в исходное положение
-cam_dispersion          	= 0.296		;увеличения угла (в градусах) с каждым выстрелом
+cam_dispersion          	= 0.455		;увеличения угла (в градусах) с каждым выстрелом
 cam_max_angle				= 8	    	;максимальный угол отдачи
 cam_max_angle_horz			= 9.0   	;(degree) maximum shot horizontal degree 
 cam_step_angle_horz			= 1.8		;(degree) size of step camera moved in horizontal position while shooting
 
 
-fire_dispersion_condition_factor = 1.25	;увеличение дисперсии в процентах при максимальном износе 
+fire_dispersion_condition_factor = 2.5	;увеличение дисперсии в процентах при максимальном износе 
 misfire_probability 		= 0.0001	;вероятность осечки при максимальном износе 
 condition_shot_dec 			= 0.00003	;увеличение износа при каждом выстреле
 ;-----------------------------------------------------------------------------------
@@ -52,41 +50,6 @@ snd_shoot			= weapons\pkm_shot
 
 ammo_class		 = ammo_7.62x54_7h1
 
-[ammo_btr]:identity_immunities
-GroupControlSection	= spawn_group
-discovery_dependency = 
-$spawn			= "weapons\ammo\ammo_gauss" ; option for Level Editor
-class			= AMMO
-cform                   = skeleton
-visual                  = weapons\ammo\ammo_gauss.ogf
-description				= enc_weapons1_ammo_ammo-gauss
-$prefetch 		= 64
-
-cost			= 550
-
-box_size		= 10
-
-inv_name		= ammo-gauss
-inv_name_short	= ammo-gauss_s
-inv_weight		= .5
-
-inv_grid_width		= 1
-inv_grid_height		= 1
-inv_grid_x			= 4
-inv_grid_y			= 14
-
-k_dist			= 1.1
-k_disp			= 10
-k_hit			= 1.0
-k_impulse		= 10
-k_pierce		= 2.5
-impair			= 1.0
-buck_shot		= 1
-tracer			= on
-wm_size         = 0.1
-
-explosive		= off ;on
-
 
 [stationary_mgun]
 GroupControlSection			= spawn_group
@@ -96,17 +59,16 @@ cform   	                = skeleton
 visual  	                = weapons\mounted_weapons\wpn_pkm_trenoga.ogf  
 
 cam_relax_speed         	= 3.0		;скорость возврата в исходное положение
-cam_dispersion          	= 0		;увеличения угла (в градусах) с каждым выстрелом
-cam_max_angle				= 1	    	;максимальный угол отдачи
-snd_shoot					= weapons\weapon_heli
+cam_max_angle				= 8	    	;максимальный угол отдачи
+snd_shoot					= weapons\pkm_shot
 use_aim_bullet				= false
 
-ammo_class					= ammo_btr
-fire_dispersion_base		= 0.25 		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
-rpm            		        = 300
-hit_power					= 100
-hit_impulse					= 500
-fire_distance  		        = 1000
+ammo_class					= ammo_7.62x54_7h1
+fire_dispersion_base		= 0.5 		;угол (в градусах) базовой дисперсии оружия (оружия зажатого в тисках)
+rpm            		        = 500
+hit_power					= 0.60
+hit_impulse					= 220
+fire_distance  		        = 500
 bullet_speed				= 500			;начальная скорость пули
 
 light_color					= 0.9,0.9,0.5
@@ -120,10 +82,9 @@ smoke_particles				= weapons\generic_shoot_00
 shell_point					= 0.0, 0.0, 0.0
 shell_particles				= weapons\generic_shells00
 
-tracer_trail_scale	 = 1.0
-tracer_start_length	 = 1.0
-tracer_width		 = 1.0
+tracer_trail_scale	 = 0.15
+tracer_start_length	 = 2
+tracer_width		 = 0.07
 
 inv_name	        	= Mounted Weapon								; name in inventory	
 inv_name_short			= Mounted Weapon
-
